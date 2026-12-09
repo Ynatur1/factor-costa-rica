@@ -5,8 +5,10 @@
   CÓMO PERSONALIZARLO (busque "CONFIG" más abajo, en el <script>):
    1. whatsapp: su número de WhatsApp sin "+" ni espacios (ej. "50688887777").
       Si lo deja vacío, los formularios abren su chat de Instagram.
-   2. prices: precio en Costa Rica por modelo (ej. "₡6 450 000" o "USD 11 999").
-      Si lo deja vacío, se muestra "Consulte precio y disponibilidad".
+   2. STOCK_CR: modelos disponibles en Costa Rica con sus colores, configuraciones
+      y precios (tomados de factorbikescr.com/tienda). Para cambiar un precio o
+      agregar un color, edite esa lista. Para otros modelos puede poner un precio
+      en CONFIG.prices; si lo deja vacío se muestra "Consulte precio y disponibilidad".
    3. Fotos: las fotos de producto se cargan desde los servidores de Factor
       (lista PHOTOS en el <script>). Para usar fotos propias, reemplace la
       dirección de ese modelo por la ruta de su imagen (ej. "img/one.png").
@@ -349,66 +351,30 @@ footer button.linkish:hover{color:#fff;text-decoration:underline;text-decoration
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--graphite);color:#fff;padding:14px 20px;border-left:4px solid var(--coral);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:min(92vw,520px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- color layer: one color per discipline, plus selva / Pacífico / sol ---------- */
-:root{
-  --sun:#F6C445; --sun-tint:#FFF4D6;
-  --selva:#1C5A45; --pacifico:#123E7C;
-  --ribbon:linear-gradient(90deg,#EA7266 0 20%,#E3A13B 20% 40%,#2E8B57 40% 60%,#2A6FDB 60% 80%,#8A5CD1 80% 100%);
-}
-.site-header::before{content:"";display:block;height:5px;background:var(--ribbon)}
-/* sunset behind the hero bike, sitting on the road line */
-.hero-art::before{content:"";position:absolute;left:54%;bottom:0;width:84%;aspect-ratio:2/1;transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(180deg,var(--sun) 0%,#F59A4C 55%,var(--coral) 100%)}
-.hero-art .cutout{position:relative}
-@media (max-width:860px){.hero-art::before{left:50%;width:80%}}
-/* disciplines and model rows take their category color */
-.disc{background:var(--tint,var(--fog))}
-.disc .disc-name{color:var(--ink,var(--graphite))}
-.disc:hover{border-color:var(--cat,var(--graphite))}
-.disc-all{background:var(--sun-tint)}
-.disc[aria-pressed="true"]{background:var(--ink,var(--graphite));border-color:var(--ink,var(--graphite))}
-.disc[aria-pressed="true"] .disc-name,.disc[aria-pressed="true"] .disc-count{color:#fff}
-.model-photo{background:var(--tint,var(--fog));padding:10px 16px;border-radius:4px}
-.model-row:hover .model-name{color:var(--cat,var(--coral))}
-.model-row .circle{border-color:var(--cat,var(--coral))}
-.model-row .circle svg{color:var(--ink,var(--coral))}
-.model-row:hover .circle{background:var(--cat,var(--coral))}
-.model-row:hover .circle svg{color:#fff}
-.cat-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;background:var(--tint,var(--fog));color:var(--ink,var(--graphite));font-weight:600;font-size:.85rem}
-.badge{background:#FFE08A}
-/* selva green */
-.terrain{background:var(--selva);color:#fff}
-.terrain .lede{color:#D5E8DF}
-.terrain-options .chip{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
-.terrain-options .chip:hover{border-color:#fff}
-.terrain-options .chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--graphite)}
-.terrain-result{color:var(--carbon);border-top:6px solid var(--sun)}
-/* dealers */
-.dealer-cta{background:var(--sun-tint)}
-/* Pacífico blue */
-.test{background:var(--pacifico)}
-.test .lede{color:#D3DEF2}
-.steps li{border-top-color:rgba(255,255,255,.2)}
-.steps li::before{color:var(--sun)}
-.fit-note{color:#C9D6EE}
-/* coral band */
-.factor{background:var(--coral)}
-.factor .display,.factor-body > p,.pillars span{color:var(--graphite)}
-.pillars li,.pillars li:last-child{border-color:rgba(31,30,32,.28)}
-.factor .circle{border-color:var(--graphite)}
-.factor .circle svg{color:var(--graphite)}
-.factor .circle-link:hover .circle{background:var(--graphite)}
-.factor .circle-link:hover .circle svg{color:#fff}
-.factor :focus-visible{outline-color:var(--graphite)}
-/* sunny FAQ, ribbon above contact */
-.faq{background:var(--sun-tint)}
-.faq details{border-bottom-color:#EADCB4}
-.contact{border-top:0;position:relative}
-.contact::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--ribbon)}
-footer h4{color:var(--sun)}
-/* drawer follows the model's category */
-.media{background:var(--tint,var(--fog))}
-.drawer-top .cat{color:var(--ink,var(--steel))}
-.facts li::before{background:var(--cat,var(--coral))}
+/* ---------- colores y configuraciones de cada bicicleta ---------- */
+.stock-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.dots{display:inline-flex;gap:6px}
+.dots span{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.from{font-weight:600;font-size:.98rem;color:var(--graphite)}
+.from small{font-weight:400;color:var(--steel);font-size:.82rem}
+.picker{margin-top:22px}
+.pick-head{display:flex;align-items:baseline;gap:12px;margin:18px 0 10px}
+.pick-label{font-weight:600;font-size:.95rem;color:var(--steel)}
+.color-name{font-family:var(--display);font-weight:700;font-style:italic;text-transform:uppercase;font-size:1.35rem;color:var(--graphite)}
+.swatches{display:flex;flex-wrap:wrap;gap:12px}
+.swatch{width:40px;height:40px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;box-shadow:0 0 0 1px #CFCECB;transition:box-shadow .15s}
+.swatch:hover{box-shadow:0 0 0 2px var(--steel)}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--graphite)}
+.builds{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.build{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--carbon)}
+.bdot{width:18px;height:18px;border-radius:50%;border:2px solid #9C9BA0;position:relative}
+.build[aria-checked="true"] .bdot{border-color:var(--graphite)}
+.build[aria-checked="true"] .bdot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--coral)}
+.build[aria-checked="true"]{font-weight:600}
+.bprice{font-family:var(--display);font-weight:700;font-style:italic;font-size:1.25rem;color:var(--graphite)}
+.build:hover .bdot{border-color:var(--graphite)}
+.sizes{margin:12px 0 0;color:var(--steel);font-size:.95rem}
+.price small{color:var(--steel);font-weight:400}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -705,6 +671,62 @@ const PHOTOS = {
   "hanzo-track": SHOP + "collections/HANZO_Track_complete.png?v=1740444942",
   "raiden": SHOP + "files/RAIDEN-Track-cb-wSIXTYTrack-4472x4472.png?v=1722246281"
 };
+/* ---------- modelos disponibles en Costa Rica: colores, configuraciones y precios (de factorbikescr.com/tienda) ---------- */
+const CR = "https://factorbikescr.com/wp-content/uploads/2026/02/";
+const SHOP_CR = "https://factorbikescr.com/producto/";
+const STOCK_CR = {
+  "one": {
+    colors: [
+      {name:"Nimbus Grey", sw:"linear-gradient(135deg,#F1F1F1 50%,#6C7073 50%)", small:CR+"ONE-CB-NimbusGrey-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-NimbusGrey-UT-62-4472x4472-1.webp"},
+      {name:"Silverstone", sw:"linear-gradient(135deg,#D2D2D4 50%,#5EC6B7 50%)", small:CR+"ONE-CB-Silverstone-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-Silverstone-UT-62-4472x4472-1.webp"},
+      {name:"Onyx Black", sw:"#1F1F21", small:CR+"ONE-CB-OnyxBlack-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-OnyxBlack-UT-62-4472x4472-1.webp"},
+      {name:"Blush", sw:"linear-gradient(135deg,#F3B8D5 50%,#F1E29A 50%)", small:CR+"ONE-CB-Blush-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-Blush-UT-62-4472x4472-1.webp"}
+    ],
+    builds: [
+      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:14581, url:SHOP_CR+"one-shimano-ultegra/"},
+      {es:"SRAM Force E1 (nuevo) con potenciómetro", en:"SRAM Force E1 (new) with power meter", price:14824, url:SHOP_CR+"one-shimano-sram-force-e1-new-power-meter/"},
+      {es:"Shimano Dura-Ace", en:"Shimano Dura-Ace", price:16889, url:SHOP_CR+"one-shimano-ultegra-copia/"},
+      {es:"SRAM Red E1 (nuevo) con potenciómetro", en:"SRAM Red E1 (new) with power meter", price:17254, url:SHOP_CR+"one-sram-red-e1-new-power-meter/"}
+    ]
+  },
+  "ostro-vam": {
+    colors: [
+      {name:"Icon Blue", sw:"linear-gradient(135deg,#3E86DA 50%,#1F1F21 50%)", small:CR+"Ostro-vam-v2-Icon-Blue-CB-Ultegra-4858black-4472x4472-1-768x768.webp", large:CR+"Ostro-vam-v2-Icon-Blue-CB-Ultegra-4858black-4472x4472-1.webp"}
+    ],
+    builds: [
+      {es:"SRAM Force D2 (anterior) con potenciómetro", en:"SRAM Force D2 (previous) with power meter", price:11696, url:SHOP_CR+"ostro-vam-sram-force-d2old-power-meter/"},
+      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:12656, url:SHOP_CR+"ostro-vam-shimano-ultegra/"},
+      {es:"SRAM Force E1 (nuevo) con potenciómetro", en:"SRAM Force E1 (new) with power meter", price:12995, url:SHOP_CR+"ostro-vam-sram-force-w-power-meter/"},
+      {es:"SRAM Red E1 (nuevo) con potenciómetro", en:"SRAM Red E1 (new) with power meter", price:15255, url:SHOP_CR+"ostro-vam-sram-red-e1new-power-meter/"}
+    ]
+  },
+  "monza": {
+    colors: [
+      {name:"Steel Green", sw:"#3DB0A1", small:CR+"MONZA-CB-SteelGreen-Ultegra-4472x4472-1.png", large:CR+"MONZA-CB-SteelGreen-Ultegra-4472x4472-1.png"},
+      {name:"Solar Blue", sw:"#2C6CD6", small:CR+"MONZA-CB-SolarBlue-Ultegra-4472x4472-1-768x768.webp", large:CR+"MONZA-CB-SolarBlue-Ultegra-4472x4472-1.webp"},
+      {name:"Pearl White", sw:"#F3F2EF", small:CR+"MONZA-CB-PearlWhite-Ultegra-4472x4472-1-768x768.webp", large:CR+"MONZA-CB-PearlWhite-Ultegra-4472x4472-1.webp"}
+    ],
+    builds: [
+      {es:"SRAM Force D2 (anterior) con potenciómetro", en:"SRAM Force D2 (previous) with power meter", price:7872, url:SHOP_CR+"monza-force-d2-old-power-meter/"},
+      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:8509, url:SHOP_CR+"ostro-vam-ultegra/"},
+      {es:"SRAM Force E1 (nuevo) con potenciómetro", en:"SRAM Force E1 (new) with power meter", price:8747, url:SHOP_CR+"monza-force-e1-new-power-meter/"}
+    ]
+  },
+  "o2-vam": {
+    colors: [
+      {name:"Chrome", sw:"linear-gradient(135deg,#A4A6AB,#2A2A2D)", small:CR+"O2-VAM-Chrome-ForcePM-ds-4472x4472-1-768x768.webp", large:CR+"O2-VAM-Chrome-ForcePM-ds-4472x4472-1.webp"},
+      {name:"Orca Blue", sw:"#5B6F84", small:CR+"o2vam-Orca-Blue-CB-Ultegra-2833-4472x4472-1-768x768.webp", large:CR+"o2vam-Orca-Blue-CB-Ultegra-2833-4472x4472-1.webp"}
+    ],
+    builds: [
+      {es:"SRAM Force D2 (anterior) con potenciómetro", en:"SRAM Force D2 (previous) with power meter", price:12575, url:SHOP_CR+"o2-vam-sram-force-d2old-power-meter/"},
+      {es:"SRAM Force E1 (nuevo) con potenciómetro", en:"SRAM Force E1 (new) with power meter", price:13972, url:SHOP_CR+"o2-vam-sram-force-e1new-power-meter/"}
+    ]
+  }
+};
+const SIZES_CR = ["S", "M", "L"];
+// En la lista, los modelos disponibles muestran la foto de su primer color en Costa Rica
+Object.keys(STOCK_CR).forEach(id => { PHOTOS[id] = STOCK_CR[id].colors[0].small; });
+
 // Foto panorámica de la OSTRO VAM en carretera (sección "Never. Status. Quo.")
 const BAND_PHOTO = "https://images.ctfassets.net/uyc32o2uod42/1wwsG8DayGNBbGSVnunyNk/9c2d1c1ffc31ba3727ec785997ac712a/home-snd-Hero.jpg";
 // Bicicleta que representa cada disciplina en los mosaicos de categorías
@@ -712,13 +734,12 @@ const CAT_COVER = {road:"one", gravel:"elara", mtb:"lando-xc-fox", tri:"one-sp",
 
 /* ---------- data ---------- */
 const CATS = {
-  road:  {es:"Ruta", en:"Road", c:"#EA7266", tint:"#FDE4E0", ink:"#A63A2A"},
-  gravel:{es:"Gravel", en:"Gravel", c:"#E3A13B", tint:"#FCEFD8", ink:"#7E5410"},
-  mtb:   {es:"Montaña", en:"Mountain", c:"#2E8B57", tint:"#DDF1E5", ink:"#1D6440"},
-  tri:   {es:"Triatlón y contrarreloj", en:"Triathlon & time trial", c:"#2A6FDB", tint:"#DFE9FB", ink:"#1C4F9E"},
-  track: {es:"Pista", en:"Track", c:"#8A5CD1", tint:"#ECE4F9", ink:"#5B3A99"}
+  road:  {es:"Ruta", en:"Road"},
+  gravel:{es:"Gravel", en:"Gravel"},
+  mtb:   {es:"Montaña", en:"Mountain"},
+  tri:   {es:"Triatlón y contrarreloj", en:"Triathlon & time trial"},
+  track: {es:"Pista", en:"Track"}
 };
-const catVars = c => `--cat:${CATS[c].c};--tint:${CATS[c].tint};--ink:${CATS[c].ink}`;
 
 const MODELS = [
   {id:"one", name:"ONE", cat:"road", kind:"aero", featured:true, url:"https://factorbikes.com/bikes/one",
@@ -736,12 +757,12 @@ const MODELS = [
        facts:["Ruta de competencia para el día a día","Espacio para llantas de hasta 34 mm medidos","Compatible con UDH"], ideal:"Carreteras y calles irregulares: las llantas anchas suman control y comodidad."},
    en:{tag:"Race Sunday, train Monday.", desc:"WorldTour performance in a more practical package, built for committed amateurs who train and race. Clean cable integration, UDH compatibility and room for wide tyres.",
        facts:["Everyday race road bike","Up to 34 mm measured tyre clearance","UDH compatible"], ideal:"Rough roads and streets, where wide tyres add control and comfort."}},
-  {id:"o2-vam", name:"O2 VAM", cat:"road", kind:"road", featured:false, url:"https://factorbikes.com/bikes/o2-vam",
+  {id:"o2-vam", name:"O2 VAM", cat:"road", kind:"road", featured:true, url:"https://factorbikes.com/bikes/o2-vam",
    es:{tag:"La escaladora aero.", desc:"Extremadamente liviana y además aerodinámica para el resto de la ruta. Factor la anuncia desde 6,4 kg en talla 54 con Shimano Dura-Ace Di2.",
        facts:["Escaladora aero","Desde 6,4 kg (talla 54, Dura-Ace Di2, según Factor)","Rígida y precisa en el descenso"], ideal:"Puertos largos y empinados, como la subida al Irazú o el Cerro de la Muerte."},
    en:{tag:"The aero climber.", desc:"Extremely light, and aerodynamic for the rest of the route. Factor quotes it from 6.4 kg in a size 54 with Shimano Dura-Ace Di2.",
        facts:["Aero climbing platform","From 6.4 kg (size 54, Dura-Ace Di2, per Factor)","Stiff and precise on descents"], ideal:"Long, steep climbs such as Irazú or Cerro de la Muerte."}},
-  {id:"elara", name:"ELARA", cat:"gravel", kind:"gravel", featured:true, url:"https://factorbikes.com/bikes/elara",
+  {id:"elara", name:"ELARA", cat:"gravel", kind:"gravel", featured:false, url:"https://factorbikes.com/bikes/elara",
    es:{tag:"Velocidad pura en gravel.", desc:"Diseñada para las carreras de gravel más rápidas del mundo. Horquilla inspirada en la ONE, ruedas Black Inc SIXTY FOUR Gravel de 64 mm y almacenamiento integrado en el cuadro.",
        facts:["Gravel de competencia, enfocada en velocidad","Ruedas Black Inc SIXTY FOUR Gravel de 64 mm","Almacenamiento integrado en el cuadro"], ideal:"Lastre rápido y carreras de gravel."},
    en:{tag:"Pure gravel speed.", desc:"Designed for the fastest gravel races in the world. A fork inspired by the ONE, 64 mm Black Inc SIXTY FOUR Gravel wheels and integrated frame storage.",
@@ -756,7 +777,7 @@ const MODELS = [
        facts:["Gravel de competencia versátil","Compatible con 1x y 2x","Geometría ágil y centro de gravedad bajo"], ideal:"Del asfalto quebrado al sendero técnico en la misma salida."},
    en:{tag:"Agile on any terrain.", desc:"A versatile gravel race bike: short chainstays, a steep head tube and a lowered bottom bracket for lively handling. Takes 1x or 2x drivetrains depending on how and where you ride.",
        facts:["Versatile gravel race platform","1x and 2x compatible","Agile geometry, low centre of gravity"], ideal:"Broken tarmac to technical trail on the same ride."}},
-  {id:"lando-xc-fox", name:"LANDO XC FOX", cat:"mtb", kind:"fs", featured:true, url:"https://factorbikes.com/bikes/lando-xc-fox",
+  {id:"lando-xc-fox", name:"LANDO XC FOX", cat:"mtb", kind:"fs", featured:false, url:"https://factorbikes.com/bikes/lando-xc-fox",
    es:{tag:"Doble suspensión para XC.", desc:"Cross-country de doble suspensión con suspensión Fox, pensada para bajar tiempos en carrera sin perder eficiencia al pedalear.",
        facts:["XC de doble suspensión","Suspensión Fox","Geometría de cross-country de competencia"], ideal:"Senderos de montaña y carreras de cross-country."},
    en:{tag:"Full-suspension XC.", desc:"A full-suspension cross-country bike with Fox suspension, built to cut race times without losing pedalling efficiency.",
@@ -837,7 +858,8 @@ const T = {
     hero_note:"Diseñadas, probadas y fabricadas por Factor. Traídas, ajustadas y atendidas en Costa Rica.",
     bikes_title:"Bicicletas",
     bikes_intro:"Toda la gama FACTOR para Costa Rica. Elija un modelo para ver detalles, cotizar o agendar una prueba.",
-    all:"Todas", featured:"Destacada en CR", view:"Ver detalles de",
+    all:"Todas", featured:"Disponible en CR", view:"Ver detalles de",
+    from:"Desde", vat:"IVA incluido", colors_label:"Color", builds_label:"Configuración", sizes_label:"Tallas disponibles", shop:"Comprar en la tienda", n_colors:"colores",
     terrain_title:"Su terreno, su FACTOR",
     terrain_intro:"De los puertos de montaña al lastre de la costa: elija dónde rueda y le mostramos con qué modelo empezar.",
     terrain_pick:"Le recomendamos empezar por",
@@ -882,6 +904,8 @@ const T = {
     quote:"Cotizar", schedule:"Agendar prueba", specs:"Ficha técnica completa en factorbikes.com",
     price_label:"Precio en Costa Rica", price_ask:"Consulte precio y disponibilidad", ideal:"Ideal en Costa Rica para",
     quote_msg:"Hola Factor Costa Rica, me interesa la FACTOR {model}. ¿Me pueden dar precio y disponibilidad?",
+    quote_msg_cr:"Hola Factor Costa Rica, me interesa la FACTOR {model} en color {color}, configuración {build} ({price}). ¿Me confirman disponibilidad?",
+    notes_cr:"Color: {color}. Configuración: {build}.",
     toast_ig:"Mensaje copiado. Péguelo en el chat de Instagram.",
     foot_about:"Importadores y distribuidores oficiales de bicicletas FACTOR en Costa Rica.",
     foot_support:"Soporte", foot_register:"Registrar su bicicleta", foot_warranty:"Garantía Factor", foot_manuals:"Manuales", foot_follow:"Síganos",
@@ -898,7 +922,8 @@ const T = {
     hero_note:"Designed, tested and built by Factor. Brought in, fitted and looked after in Costa Rica.",
     bikes_title:"Bikes",
     bikes_intro:"The full FACTOR range for Costa Rica. Pick a model to see details, get a quote or book a test ride.",
-    all:"All", featured:"Featured in CR", view:"View details for",
+    all:"All", featured:"Available in CR", view:"View details for",
+    from:"From", vat:"VAT included", colors_label:"Colour", builds_label:"Build", sizes_label:"Sizes available", shop:"Buy in the online store", n_colors:"colours",
     terrain_title:"Your terrain, your FACTOR",
     terrain_intro:"From mountain climbs to coastal gravel: choose where you ride and we'll show you where to start.",
     terrain_pick:"We suggest starting with",
@@ -943,6 +968,8 @@ const T = {
     quote:"Get a quote", schedule:"Book a test ride", specs:"Full specs on factorbikes.com",
     price_label:"Price in Costa Rica", price_ask:"Ask for price and availability", ideal:"Ideal in Costa Rica for",
     quote_msg:"Hi Factor Costa Rica, I'm interested in the FACTOR {model}. Could you share price and availability?",
+    quote_msg_cr:"Hi Factor Costa Rica, I'm interested in the FACTOR {model} in {color}, {build} build ({price}). Can you confirm availability?",
+    notes_cr:"Colour: {color}. Build: {build}.",
     toast_ig:"Message copied. Paste it into the Instagram chat.",
     foot_about:"Official importers and distributors of FACTOR bikes in Costa Rica.",
     foot_support:"Support", foot_register:"Register your bike", foot_warranty:"Factor warranty", foot_manuals:"Manuals", foot_follow:"Follow us",
@@ -955,7 +982,7 @@ const T = {
 const FAQ = {
   es:[
     ["¿Dónde puedo comprar una FACTOR en Costa Rica?", "En cualquiera de nuestros <a href=\"#distribuidores\">cinco distribuidores autorizados</a>. Si no sabe cuál le conviene, escríbanos y le indicamos el más cercano o el que tiene su talla."],
-    ["¿Cuánto cuesta una FACTOR?", "Depende del modelo y de la configuración: grupo, ruedas y potenciómetro. Pídanos una <a href=\"#prueba\" data-type=\"quote\">cotización</a> y le enviamos precio y disponibilidad actualizados."],
+    ["¿Cuánto cuesta una FACTOR?", "Los modelos disponibles en Costa Rica muestran su precio por configuración, con IVA incluido, al abrir cada bicicleta. Para otros modelos, pídanos una <a href=\"#prueba\" data-type=\"quote\">cotización</a>."],
     ["¿Qué talla necesito?", "Envíenos su estatura y entrepierna con el <a href=\"#prueba\" data-type=\"size\">formulario de asesoría</a> y le recomendamos una talla. Para un ajuste completo, Simón Bike Fit Studio ofrece bike fit."],
     ["¿Puedo probarla antes de comprar?", "Sí. Solicite una <a href=\"#prueba\" data-type=\"test\">prueba de manejo</a> y la coordinamos con el distribuidor que tenga el modelo y la talla."],
     ["¿Cómo funciona la garantía?", "Las bicicletas FACTOR cuentan con la <a href=\"https://factorbikes.com/warranty\" target=\"_blank\" rel=\"noopener\">garantía oficial de Factor</a>. Le recomendamos <a href=\"https://factorbikes.com/product-registration\" target=\"_blank\" rel=\"noopener\">registrar su bicicleta</a> y, para cualquier gestión, contactar al distribuidor donde la compró o escribirnos directamente."],
@@ -963,7 +990,7 @@ const FAQ = {
   ],
   en:[
     ["Where can I buy a FACTOR in Costa Rica?", "At any of our <a href=\"#distribuidores\">five authorised retailers</a>. If you're not sure which suits you, message us and we'll point you to the nearest one or the one with your size."],
-    ["How much does a FACTOR cost?", "It depends on the model and build: groupset, wheels and power meter. Ask us for a <a href=\"#prueba\" data-type=\"quote\">quote</a> and we'll send current price and availability."],
+    ["How much does a FACTOR cost?", "Models available in Costa Rica show their price per build, VAT included, when you open each bike. For other models, ask us for a <a href=\"#prueba\" data-type=\"quote\">quote</a>."],
     ["What size do I need?", "Send us your height and inseam with the <a href=\"#prueba\" data-type=\"size\">sizing form</a> and we'll recommend a size. For a full fit, Simón Bike Fit Studio offers bike fitting."],
     ["Can I test ride before buying?", "Yes. Request a <a href=\"#prueba\" data-type=\"test\">test ride</a> and we'll arrange it with the retailer that has your model and size."],
     ["How does the warranty work?", "FACTOR bikes are covered by the <a href=\"https://factorbikes.com/warranty\" target=\"_blank\" rel=\"noopener\">official Factor warranty</a>. We recommend you <a href=\"https://factorbikes.com/product-registration\" target=\"_blank\" rel=\"noopener\">register your bike</a> and, for any claim, contact the retailer where you bought it or message us directly."],
@@ -1028,9 +1055,9 @@ function photoUrl(id, w){
   const u = PHOTOS[id]; if (!u) return "";
   return /cdn\.shopify\.com/.test(u) ? u + (u.includes("?") ? "&" : "?") + "width=" + w : u;
 }
-function cutout(m, w, {eager=false, svgClass="", alt=true} = {}){
-  const src = photoUrl(m.id, w);
-  const img = src ? `<img src="${src}" srcset="${src} 1x, ${photoUrl(m.id, w*2)} 2x" alt="${alt ? "FACTOR " + esc(m.name) : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">` : "";
+function cutout(m, w, {eager=false, svgClass="", alt=true, src:force=""} = {}){
+  const src = force || photoUrl(m.id, w);
+  const img = src ? `<img src="${src}" srcset="${src} 1x, ${force || photoUrl(m.id, w*2)} 2x" alt="${alt ? "FACTOR " + esc(m.name) : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">` : "";
   return `<span class="cutout">${img}${bikeSVG(m.kind, svgClass)}</span>`;
 }
 function mediaFor(m){
@@ -1084,7 +1111,7 @@ function renderStatic(){
 }
 
 function renderHero(){
-  $("#heroArt").innerHTML = cutout(byId("one"), 1400, {eager:true, svgClass:"draw"});
+  $("#heroArt").innerHTML = cutout(byId("one"), 1400, {eager:true, svgClass:"draw", src: SHOP + "files/ONE-CB-OnyxBlack-UT-62-4472x4472.png?v=1765361418&width=1400"});
   const band = $("#bandImg");
   if (band) { band.sizes = "100vw"; band.srcset = [900, 1600, 2400].map(w => `${BAND_PHOTO}?w=${w}&fm=webp&q=78 ${w}w`).join(", "); band.src = BAND_PHOTO + "?w=1600&fm=webp&q=78"; }
 }
@@ -1094,18 +1121,25 @@ function renderFilters(){
   const models = n => `${n} ${lang === "es" ? (n === 1 ? "modelo" : "modelos") : (n === 1 ? "model" : "models")}`;
   const all = `<button class="disc disc-all" type="button" data-cat="all" aria-pressed="${activeCat==="all"}"><span class="disc-name">${esc(t("all"))}<span class="disc-count">${models(MODELS.length)}</span></span></button>`;
   $("#filters").innerHTML = all + Object.keys(CATS).map(c =>
-    `<button class="disc" type="button" data-cat="${c}" style="${catVars(c)}" aria-pressed="${activeCat===c}">${cutout(byId(CAT_COVER[c]), 320, {alt:false})}<span class="disc-name">${esc(L(CATS[c]))}<span class="disc-count">${models(counts[c])}</span></span></button>`).join("");
+    `<button class="disc" type="button" data-cat="${c}" aria-pressed="${activeCat===c}">${cutout(byId(CAT_COVER[c]), 320, {alt:false})}<span class="disc-name">${esc(L(CATS[c]))}<span class="disc-count">${models(counts[c])}</span></span></button>`).join("");
 }
 
+function money(n){ return "$" + n.toLocaleString(lang === "es" ? "de-DE" : "en-US"); }
+function stockLine(id){
+  const s = STOCK_CR[id]; if (!s) return "";
+  const min = Math.min(...s.builds.map(b => b.price));
+  const dots = s.colors.map(c => `<span style="background:${c.sw}" title="${esc(c.name)}"></span>`).join("");
+  return `<span class="stock-line"><span class="dots" aria-label="${s.colors.length} ${esc(t("n_colors"))}">${dots}</span><span class="from">${esc(t("from"))} ${money(min)} <small>${esc(t("vat"))}</small></span></span>`;
+}
 function renderModels(){
   $("#models").innerHTML = MODELS.map(m => {
     const c = L(m);
     return `<li ${activeCat !== "all" && activeCat !== m.cat ? "hidden" : ""}>
-      <button class="model-row" type="button" data-model="${m.id}" style="${catVars(m.cat)}" aria-label="${esc(t("view") + " FACTOR " + m.name)}">
+      <button class="model-row" type="button" data-model="${m.id}" aria-label="${esc(t("view") + " FACTOR " + m.name)}">
         <span class="model-name">${esc(m.name)}</span>
         <span class="model-photo">${cutout(m, 500, {alt:false})}</span>
-        <span class="model-info"><span class="model-tag">${esc(c.tag)}</span>
-        <span class="model-meta"><span class="cat-chip">${esc(L(CATS[m.cat]))}</span>${m.featured ? `<span class="badge">${FLAG}${esc(t("featured"))}</span>` : ""}</span></span>
+        <span class="model-info"><span class="model-tag">${esc(c.tag)}</span>${stockLine(m.id)}
+        <span class="model-meta"><span>${esc(L(CATS[m.cat]))}</span>${m.featured ? `<span class="badge">${FLAG}${esc(t("featured"))}</span>` : ""}</span></span>
         <span class="circle">${ARROW}</span>
       </button></li>`;
   }).join("");
@@ -1168,28 +1202,71 @@ function renderAll(){
 }
 
 /* ---------- drawer ---------- */
-let openId = null, lastFocus = null;
+let openId = null, lastFocus = null, selColor = 0, selBuild = 0;
+function stockPicker(m){
+  const s = STOCK_CR[m.id];
+  const col = s.colors[selColor], b = s.builds[selBuild];
+  return `<div class="picker">
+      <div class="pick-head"><span class="pick-label">${esc(t("colors_label"))}</span><span class="color-name" id="dColorName">${esc(col.name)}</span></div>
+      <div class="swatches" role="group" aria-label="${esc(t("colors_label"))}">${s.colors.map((c,i) =>
+        `<button class="swatch" type="button" data-swatch="${i}" aria-pressed="${i===selColor}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="background:${c.sw}"></button>`).join("")}</div>
+      <div class="pick-head"><span class="pick-label">${esc(t("builds_label"))}</span></div>
+      <ul class="builds" role="radiogroup" aria-label="${esc(t("builds_label"))}">${s.builds.map((x,i) =>
+        `<li><button class="build" type="button" role="radio" data-build="${i}" aria-checked="${i===selBuild}"><span class="bdot" aria-hidden="true"></span><span>${esc(L(x))}</span><span class="bprice">${money(x.price)}</span></button></li>`).join("")}</ul>
+      <p class="sizes">${esc(t("sizes_label"))}: ${SIZES_CR.join(" · ")}</p>
+    </div>
+    <div class="price"><span>${esc(t("price_label"))}</span><span><span class="amount" id="dPrice">${money(b.price)}</span> <small>${esc(t("vat"))}</small></span></div>
+    <div class="drawer-actions">
+      <a class="btn coral" id="dShop" href="${b.url}" target="_blank" rel="noopener">${esc(t("shop"))}</a>
+      <button class="btn ghost" type="button" data-quote="${m.id}">${esc(t("quote"))}</button>
+      <button class="btn ghost" type="button" data-schedule="${m.id}">${esc(t("schedule"))}</button>
+    </div>`;
+}
 function fillDrawer(id){
   const m = byId(id); if (!m) return;
-  const c = L(m), price = CONFIG.prices[m.id];
+  const c = L(m), s = STOCK_CR[m.id], price = CONFIG.prices[m.id];
   $("#dCat").textContent = L(CATS[m.cat]);
-  $("#drawer").setAttribute("style", catVars(m.cat));
-  $("#dBody").innerHTML = `${mediaFor(m)}
-    <h2 class="display" id="dName">${esc(m.name)}</h2>
-    <p class="dtag">${esc(c.tag)}</p>
-    <p class="ddesc">${esc(c.desc)}</p>
-    <ul class="facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-    <div class="ideal"><strong>${esc(t("ideal"))}</strong>${esc(c.ideal)}</div>
+  const media = s ? `<div class="media">${cutout(m, 900, {eager:true, src:s.colors[selColor].large})}</div>` : mediaFor(m);
+  const buy = s ? stockPicker(m) : `
     <div class="price"><span>${esc(t("price_label"))}</span>${price ? `<span class="amount">${esc(price)}</span>` : `<span class="ask">${esc(t("price_ask"))}</span>`}</div>
     <div class="drawer-actions">
       <button class="btn coral" type="button" data-quote="${m.id}">${esc(t("quote"))}</button>
       <button class="btn ghost" type="button" data-schedule="${m.id}">${esc(t("schedule"))}</button>
-    </div>
+    </div>`;
+  $("#dBody").innerHTML = `${media}
+    <h2 class="display" id="dName">${esc(m.name)}</h2>
+    <p class="dtag">${esc(c.tag)}</p>
+    ${buy}
+    <p class="ddesc">${esc(c.desc)}</p>
+    <ul class="facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <div class="ideal"><strong>${esc(t("ideal"))}</strong>${esc(c.ideal)}</div>
     <a class="ext" href="${m.url}" target="_blank" rel="noopener">${esc(t("specs"))}</a>`;
+}
+function pickColor(i){
+  const s = STOCK_CR[openId]; if (!s || !s.colors[i]) return;
+  selColor = i;
+  const col = s.colors[i], m = byId(openId);
+  $("#dBody .media").innerHTML = cutout(m, 900, {eager:true, src:col.large});
+  $("#dColorName").textContent = col.name;
+  $$("#dBody .swatch").forEach((b,k) => b.setAttribute("aria-pressed", String(k === i)));
+}
+function pickBuild(i){
+  const s = STOCK_CR[openId]; if (!s || !s.builds[i]) return;
+  selBuild = i;
+  const b = s.builds[i];
+  $("#dPrice").textContent = money(b.price);
+  $("#dShop").href = b.url;
+  $$("#dBody .build").forEach((x,k) => x.setAttribute("aria-checked", String(k === i)));
+}
+function stockSummary(id){
+  const s = STOCK_CR[id]; if (!s) return null;
+  const b = s.builds[selBuild] || s.builds[0], col = s.colors[selColor] || s.colors[0];
+  return {color: col.name, build: L(b), price: money(b.price)};
 }
 function openDrawer(id, push=true){
   if (!byId(id)) return;
   if (!openId) lastFocus = document.activeElement;
+  if (id !== openId) { selColor = 0; selBuild = 0; }
   openId = id; fillDrawer(id);
   const d = $("#drawer"); d.classList.add("open"); d.setAttribute("aria-hidden","false");
   $("#scrim").classList.add("open"); document.body.style.overflow = "hidden";
@@ -1265,19 +1342,27 @@ function onSubmit(e){
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-model],[data-cat],[data-zone],[data-terrain],[data-quote],[data-schedule],[data-type],[data-footcat]");
+  const el = e.target.closest("[data-model],[data-cat],[data-zone],[data-terrain],[data-quote],[data-schedule],[data-type],[data-footcat],[data-swatch],[data-build]");
   if (!el) return;
+  if (el.dataset.swatch) { pickColor(Number(el.dataset.swatch)); return; }
+  if (el.dataset.build) { pickBuild(Number(el.dataset.build)); return; }
   if (el.dataset.model) { openDrawer(el.dataset.model); return; }
   if (el.dataset.cat) { activeCat = el.dataset.cat; renderFilters(); renderModels(); return; }
   if (el.dataset.footcat) { activeCat = el.dataset.footcat; renderFilters(); renderModels(); $("#bicicletas").scrollIntoView(); return; }
   if (el.dataset.zone) { activeZone = el.dataset.zone; renderDealers(); if (el.tagName === "A") { e.preventDefault(); $("#distribuidores").scrollIntoView(); } return; }
   if (el.dataset.terrain) { activeTerrain = el.dataset.terrain; renderTerrain(); $(`[data-terrain="${activeTerrain}"]`).focus(); return; }
   if (el.dataset.quote) {
-    const m = byId(el.dataset.quote);
-    sendMessage(t("quote_msg").replace("{model}", m.name)).then(res => { if (res.ch === "ig") toast(res.opened ? t("toast_ig") : t("sent_blocked")); });
+    const m = byId(el.dataset.quote), sum = stockSummary(m.id);
+    const msg = sum ? t("quote_msg_cr").replace("{model}", m.name).replace("{color}", sum.color).replace("{build}", sum.build).replace("{price}", sum.price + " " + t("vat"))
+                    : t("quote_msg").replace("{model}", m.name);
+    sendMessage(msg).then(res => { if (res.ch === "ig") toast(res.opened ? t("toast_ig") : t("sent_blocked")); });
     return;
   }
-  if (el.dataset.schedule) { goToForm("test", el.dataset.schedule); return; }
+  if (el.dataset.schedule) {
+    const sum = stockSummary(el.dataset.schedule), notes = $("#notes");
+    if (sum && !notes.value.trim()) notes.value = t("notes_cr").replace("{color}", sum.color).replace("{build}", sum.build);
+    goToForm("test", el.dataset.schedule); return;
+  }
   if (el.dataset.type) { e.preventDefault(); goToForm(el.dataset.type); return; }
 });
 $("#dClose").addEventListener("click", closeDrawer);
