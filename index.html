@@ -349,6 +349,67 @@ footer button.linkish:hover{color:#fff;text-decoration:underline;text-decoration
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--graphite);color:#fff;padding:14px 20px;border-left:4px solid var(--coral);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:min(92vw,520px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- color layer: one color per discipline, plus selva / Pacífico / sol ---------- */
+:root{
+  --sun:#F6C445; --sun-tint:#FFF4D6;
+  --selva:#1C5A45; --pacifico:#123E7C;
+  --ribbon:linear-gradient(90deg,#EA7266 0 20%,#E3A13B 20% 40%,#2E8B57 40% 60%,#2A6FDB 60% 80%,#8A5CD1 80% 100%);
+}
+.site-header::before{content:"";display:block;height:5px;background:var(--ribbon)}
+/* sunset behind the hero bike, sitting on the road line */
+.hero-art::before{content:"";position:absolute;left:54%;bottom:0;width:84%;aspect-ratio:2/1;transform:translateX(-50%);border-radius:999px 999px 0 0;background:linear-gradient(180deg,var(--sun) 0%,#F59A4C 55%,var(--coral) 100%)}
+.hero-art .cutout{position:relative}
+@media (max-width:860px){.hero-art::before{left:50%;width:80%}}
+/* disciplines and model rows take their category color */
+.disc{background:var(--tint,var(--fog))}
+.disc .disc-name{color:var(--ink,var(--graphite))}
+.disc:hover{border-color:var(--cat,var(--graphite))}
+.disc-all{background:var(--sun-tint)}
+.disc[aria-pressed="true"]{background:var(--ink,var(--graphite));border-color:var(--ink,var(--graphite))}
+.disc[aria-pressed="true"] .disc-name,.disc[aria-pressed="true"] .disc-count{color:#fff}
+.model-photo{background:var(--tint,var(--fog));padding:10px 16px;border-radius:4px}
+.model-row:hover .model-name{color:var(--cat,var(--coral))}
+.model-row .circle{border-color:var(--cat,var(--coral))}
+.model-row .circle svg{color:var(--ink,var(--coral))}
+.model-row:hover .circle{background:var(--cat,var(--coral))}
+.model-row:hover .circle svg{color:#fff}
+.cat-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;background:var(--tint,var(--fog));color:var(--ink,var(--graphite));font-weight:600;font-size:.85rem}
+.badge{background:#FFE08A}
+/* selva green */
+.terrain{background:var(--selva);color:#fff}
+.terrain .lede{color:#D5E8DF}
+.terrain-options .chip{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+.terrain-options .chip:hover{border-color:#fff}
+.terrain-options .chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--graphite)}
+.terrain-result{color:var(--carbon);border-top:6px solid var(--sun)}
+/* dealers */
+.dealer-cta{background:var(--sun-tint)}
+/* Pacífico blue */
+.test{background:var(--pacifico)}
+.test .lede{color:#D3DEF2}
+.steps li{border-top-color:rgba(255,255,255,.2)}
+.steps li::before{color:var(--sun)}
+.fit-note{color:#C9D6EE}
+/* coral band */
+.factor{background:var(--coral)}
+.factor .display,.factor-body > p,.pillars span{color:var(--graphite)}
+.pillars li,.pillars li:last-child{border-color:rgba(31,30,32,.28)}
+.factor .circle{border-color:var(--graphite)}
+.factor .circle svg{color:var(--graphite)}
+.factor .circle-link:hover .circle{background:var(--graphite)}
+.factor .circle-link:hover .circle svg{color:#fff}
+.factor :focus-visible{outline-color:var(--graphite)}
+/* sunny FAQ, ribbon above contact */
+.faq{background:var(--sun-tint)}
+.faq details{border-bottom-color:#EADCB4}
+.contact{border-top:0;position:relative}
+.contact::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--ribbon)}
+footer h4{color:var(--sun)}
+/* drawer follows the model's category */
+.media{background:var(--tint,var(--fog))}
+.drawer-top .cat{color:var(--ink,var(--steel))}
+.facts li::before{background:var(--cat,var(--coral))}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -651,12 +712,13 @@ const CAT_COVER = {road:"one", gravel:"elara", mtb:"lando-xc-fox", tri:"one-sp",
 
 /* ---------- data ---------- */
 const CATS = {
-  road:  {es:"Ruta", en:"Road"},
-  gravel:{es:"Gravel", en:"Gravel"},
-  mtb:   {es:"Montaña", en:"Mountain"},
-  tri:   {es:"Triatlón y contrarreloj", en:"Triathlon & time trial"},
-  track: {es:"Pista", en:"Track"}
+  road:  {es:"Ruta", en:"Road", c:"#EA7266", tint:"#FDE4E0", ink:"#A63A2A"},
+  gravel:{es:"Gravel", en:"Gravel", c:"#E3A13B", tint:"#FCEFD8", ink:"#7E5410"},
+  mtb:   {es:"Montaña", en:"Mountain", c:"#2E8B57", tint:"#DDF1E5", ink:"#1D6440"},
+  tri:   {es:"Triatlón y contrarreloj", en:"Triathlon & time trial", c:"#2A6FDB", tint:"#DFE9FB", ink:"#1C4F9E"},
+  track: {es:"Pista", en:"Track", c:"#8A5CD1", tint:"#ECE4F9", ink:"#5B3A99"}
 };
+const catVars = c => `--cat:${CATS[c].c};--tint:${CATS[c].tint};--ink:${CATS[c].ink}`;
 
 const MODELS = [
   {id:"one", name:"ONE", cat:"road", kind:"aero", featured:true, url:"https://factorbikes.com/bikes/one",
@@ -1032,18 +1094,18 @@ function renderFilters(){
   const models = n => `${n} ${lang === "es" ? (n === 1 ? "modelo" : "modelos") : (n === 1 ? "model" : "models")}`;
   const all = `<button class="disc disc-all" type="button" data-cat="all" aria-pressed="${activeCat==="all"}"><span class="disc-name">${esc(t("all"))}<span class="disc-count">${models(MODELS.length)}</span></span></button>`;
   $("#filters").innerHTML = all + Object.keys(CATS).map(c =>
-    `<button class="disc" type="button" data-cat="${c}" aria-pressed="${activeCat===c}">${cutout(byId(CAT_COVER[c]), 320, {alt:false})}<span class="disc-name">${esc(L(CATS[c]))}<span class="disc-count">${models(counts[c])}</span></span></button>`).join("");
+    `<button class="disc" type="button" data-cat="${c}" style="${catVars(c)}" aria-pressed="${activeCat===c}">${cutout(byId(CAT_COVER[c]), 320, {alt:false})}<span class="disc-name">${esc(L(CATS[c]))}<span class="disc-count">${models(counts[c])}</span></span></button>`).join("");
 }
 
 function renderModels(){
   $("#models").innerHTML = MODELS.map(m => {
     const c = L(m);
     return `<li ${activeCat !== "all" && activeCat !== m.cat ? "hidden" : ""}>
-      <button class="model-row" type="button" data-model="${m.id}" aria-label="${esc(t("view") + " FACTOR " + m.name)}">
+      <button class="model-row" type="button" data-model="${m.id}" style="${catVars(m.cat)}" aria-label="${esc(t("view") + " FACTOR " + m.name)}">
         <span class="model-name">${esc(m.name)}</span>
         <span class="model-photo">${cutout(m, 500, {alt:false})}</span>
         <span class="model-info"><span class="model-tag">${esc(c.tag)}</span>
-        <span class="model-meta"><span>${esc(L(CATS[m.cat]))}</span>${m.featured ? `<span class="badge">${FLAG}${esc(t("featured"))}</span>` : ""}</span></span>
+        <span class="model-meta"><span class="cat-chip">${esc(L(CATS[m.cat]))}</span>${m.featured ? `<span class="badge">${FLAG}${esc(t("featured"))}</span>` : ""}</span></span>
         <span class="circle">${ARROW}</span>
       </button></li>`;
   }).join("");
@@ -1111,6 +1173,7 @@ function fillDrawer(id){
   const m = byId(id); if (!m) return;
   const c = L(m), price = CONFIG.prices[m.id];
   $("#dCat").textContent = L(CATS[m.cat]);
+  $("#drawer").setAttribute("style", catVars(m.cat));
   $("#dBody").innerHTML = `${mediaFor(m)}
     <h2 class="display" id="dName">${esc(m.name)}</h2>
     <p class="dtag">${esc(c.tag)}</p>
