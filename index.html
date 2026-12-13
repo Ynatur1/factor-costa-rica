@@ -1094,7 +1094,8 @@ const DEALERS = [
   {id:"simon", name:"Simón Bike Fit Studio", zone:"Escazú", phone:"+506 8301-0488",
    es:"Centro Comercial Loma Real, Guachipelín de Escazú, San José.", en:"Loma Real shopping centre, Guachipelín de Escazú, San José."},
   {id:"bikexchange", name:"BikeXchange", zone:"Escazú", phone:"+506 8780-5694", web:"https://bikexchangecr.com/",
-   es:"Centro Comercial Distrito 4, Guachipelín de Escazú, San José.", en:"Distrito 4 shopping centre, Guachipelín de Escazú, San José."},
+   maps:"BMC Costa Rica, San Rafael de Escazú",
+   es:"Ruta 310, San Rafael de Escazú, frente al Centro Comercial Distrito 4.", en:"Route 310, San Rafael de Escazú, across from the Distrito 4 shopping centre."},
   {id:"jcj", name:"JCJ Bike Club SG", zone:"Hatillo", phone:"+506 6060-0050",
    es:"Calle 34, 110 Belgrano, Hatillo Centro, San José.", en:"Calle 34, 110 Belgrano, Hatillo Centro, San José."}
 ];
@@ -1290,7 +1291,8 @@ const t = k => (T[lang][k] ?? T.es[k] ?? k);
 const L = obj => obj[lang] || obj.es;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const telHref = p => "tel:" + p.replace(/[^+\d]/g, "");
-const mapsHref = d => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.name + ", " + d.es + " Costa Rica");
+// d.maps: búsqueda exacta en Google Maps cuando el nombre + dirección no encuentra el lugar correcto
+const mapsHref = d => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.maps ? d.maps + ", Costa Rica" : d.name + ", " + d.es + " Costa Rica");
 const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const FLAG = '<svg class="flag" viewBox="0 0 30 18" aria-hidden="true"><rect width="30" height="18" fill="#002B7F"/><rect y="3" width="30" height="12" fill="#fff"/><rect y="6" width="30" height="6" fill="#CE1126"/></svg>';
 const byId = id => MODELS.find(m => m.id === id);
