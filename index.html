@@ -390,6 +390,7 @@ footer button.linkish:hover{color:#fff;text-decoration:underline;text-decoration
 
 /* ---------- elija su bici: talla y configuración, precio al final ---------- */
 .cutout img.wide{top:0;height:100%;object-fit:contain}
+.cutout img.fix{filter:contrast(1.15)}
 .pick-title{font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.7rem;margin:26px 0 4px;line-height:1}
 .pick-field{display:block;margin-top:18px}
 .pick-field .pick-label{display:block;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:.98rem;color:var(--steel);margin-bottom:8px}
@@ -721,6 +722,10 @@ const FX = (file, w) => SHOP + "files/" + file + "?width=" + w;
 const fx = (name, sw, file) => ({name, sw, small:FX(file, 800), large:FX(file, 1600)});
 // Fotos panorámicas de Factor (Contentful): encuadre más ancho, se muestran completas (wide)
 const CF = "https://images.ctfassets.net/uyc32o2uod42/";
+// Fotos de la O2 VAM (ya no está en la página de Factor): fotos de producto publicadas por Simple Bike Store.
+// Fondo gris claro: la clase fix lo aclara a blanco.
+const SBS = "https://cdn.shopify.com/s/files/1/0927/8377/1979/files/";
+const sbs = (name, sw, file) => ({name, sw, small:SBS + file + "?v=1780663607&width=800", large:SBS + file + "?v=1780663607&width=1600", fix:true});
 const cf = (name, sw, path) => ({name, sw, small:CF + path + "?w=800", large:CF + path + "?w=1600", wide:true});
 const ONE_COLORS = [
   {name:"Nimbus Grey", sw:"linear-gradient(135deg,#F1F1F1 50%,#6C7073 50%)", small:CR+"ONE-CB-NimbusGrey-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-NimbusGrey-UT-62-4472x4472-1.webp"},
@@ -846,8 +851,8 @@ const STOCK_CR = {
   },
   "o2-vam": {
     colors: [
-      {name:"Velvet", sw:"#8E1F2F", hex:"#8E1F2F"},
-      {name:"Storm", sw:"#6F7A86", hex:"#5E6873"}
+      sbs("Red Velvet", "#8E1F2F", "FS-K49RV_FACTOR_O2_VAM_Red_Velvet_49.jpg"),
+      sbs("Storm Grey", "linear-gradient(135deg,#5A5E64,#1E1F22)", "FS-K52SO_FACTOR_O2_VAM_Storm_Grey_52.jpg")
     ],
     sizes: ["49"],
     last: true,
@@ -1008,9 +1013,9 @@ const MODELS = [
        facts:["Everyday race road bike","Up to 34 mm measured tyre clearance","UDH compatible"], ideal:"Rough roads and streets, where wide tyres add control and comfort."}},
   {id:"o2-vam", name:"O2 VAM", cat:"road", kind:"road", featured:true, url:"https://factorbikes.com/bikes/o2-vam",
    es:{tag:"La escaladora aero.", desc:"Extremadamente liviana y además aerodinámica para el resto de la ruta. Factor la anuncia desde 6,4 kg en talla 54 con Shimano Dura-Ace Di2.",
-       facts:["Últimas unidades en Costa Rica: talla 49, en Velvet y Storm","Escaladora aero","Desde 6,4 kg (talla 54, Dura-Ace Di2, según Factor)","Rígida y precisa en el descenso"], ideal:"Puertos largos y empinados, como la subida al Irazú o el Cerro de la Muerte."},
+       facts:["Últimas unidades en Costa Rica: talla 49, en Red Velvet y Storm Grey","Escaladora aero","Desde 6,4 kg (talla 54, Dura-Ace Di2, según Factor)","Rígida y precisa en el descenso"], ideal:"Puertos largos y empinados, como la subida al Irazú o el Cerro de la Muerte."},
    en:{tag:"The aero climber.", desc:"Extremely light, and aerodynamic for the rest of the route. Factor quotes it from 6.4 kg in a size 54 with Shimano Dura-Ace Di2.",
-       facts:["Last units in Costa Rica: size 49, in Velvet and Storm","Aero climbing platform","From 6.4 kg (size 54, Dura-Ace Di2, per Factor)","Stiff and precise on descents"], ideal:"Long, steep climbs such as Irazú or Cerro de la Muerte."}},
+       facts:["Last units in Costa Rica: size 49, in Red Velvet and Storm Grey","Aero climbing platform","From 6.4 kg (size 54, Dura-Ace Di2, per Factor)","Stiff and precise on descents"], ideal:"Long, steep climbs such as Irazú or Cerro de la Muerte."}},
   {id:"elara", name:"ELARA", cat:"gravel", kind:"gravel", featured:true, url:"https://factorbikes.com/bikes/elara",
    es:{tag:"Velocidad pura en gravel.", desc:"Diseñada para las carreras de gravel más rápidas del mundo. Horquilla inspirada en la ONE, ruedas Black Inc SIXTY FOUR Gravel de 64 mm y almacenamiento integrado en el cuadro.",
        facts:["Gravel de competencia, enfocada en velocidad","Ruedas Black Inc SIXTY FOUR Gravel de 64 mm","Almacenamiento integrado en el cuadro"], ideal:"Lastre rápido y carreras de gravel."},
@@ -1332,14 +1337,15 @@ function photoUrl(id, w){
   if (!/cdn\.shopify\.com/.test(u)) return u;
   return /[?&]width=\d+/.test(u) ? u.replace(/([?&])width=\d+/, "$1width=" + w) : u + (u.includes("?") ? "&" : "?") + "width=" + w;
 }
-function cutout(m, w, {eager=false, svgClass="", alt=true, src:force="", color="", wide=false} = {}){
+function cutout(m, w, {eager=false, svgClass="", alt=true, src:force="", color="", wide=false, fix=false} = {}){
   const src = force || photoUrl(m.id, w);
-  const img = src ? `<img${wide ? ' class="wide"' : ""} src="${src}" srcset="${src} 1x, ${force || photoUrl(m.id, w*2)} 2x" alt="${alt ? "FACTOR " + esc(m.name) : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">` : "";
+  const cls = [wide && "wide", fix && "fix"].filter(Boolean).join(" ");
+  const img = src ? `<img${cls ? ` class="${cls}"` : ""} src="${src}" srcset="${src} 1x, ${force || photoUrl(m.id, w*2)} 2x" alt="${alt ? "FACTOR " + esc(m.name) : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">` : "";
   return `<span class="cutout"${color ? ` style="color:${color}"` : ""}>${img}${bikeSVG(m.kind, svgClass)}</span>`;
 }
 // Foto de un color disponible; si ese color aún no tiene foto, dibujo de la bici en ese color
 function colorMedia(m, col, w, lazy=false){
-  return col && col.large ? cutout(m, w, {eager:!lazy, alt:!lazy, src: w > 800 ? col.large : col.small, wide: !!col.wide})
+  return col && col.large ? cutout(m, w, {eager:!lazy, alt:!lazy, src: w > 800 ? col.large : col.small, wide: !!col.wide, fix: !!col.fix})
                           : cutout(m, w, {color: col && col.hex ? col.hex : ""});
 }
 // Miniatura de lista: primer color disponible en CR, o la foto de Factor
