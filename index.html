@@ -233,6 +233,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dealer address{font-style:normal;max-width:44ch}
 .dealer .phone{font-weight:600;font-size:1.1rem;text-decoration:none}
 .dealer .phone:hover{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:4px}
+.dealer .web{justify-self:start;font-weight:600;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.dealer .web:hover{color:var(--coral-ink)}
 .dealer-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .dealer-actions .btn{min-height:42px;padding:0 16px;font-size:.98rem}
 .dealer-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px;padding:28px clamp(20px,3vw,36px);background:var(--fog)}
@@ -1091,7 +1093,7 @@ const DEALERS = [
    es:"Diagonal 67, Jardines de Moravia, San Vicente de Moravia, San José.", en:"Diagonal 67, Jardines de Moravia, San Vicente de Moravia, San José."},
   {id:"simon", name:"Simón Bike Fit Studio", zone:"Escazú", phone:"+506 8301-0488",
    es:"Centro Comercial Loma Real, Guachipelín de Escazú, San José.", en:"Loma Real shopping centre, Guachipelín de Escazú, San José."},
-  {id:"bikexchange", name:"BikeXchange", zone:"Escazú", phone:"+506 8780-5694",
+  {id:"bikexchange", name:"BikeXchange", zone:"Escazú", phone:"+506 8780-5694", web:"https://bikexchangecr.com/",
    es:"Centro Comercial Distrito 4, Guachipelín de Escazú, San José.", en:"Distrito 4 shopping centre, Guachipelín de Escazú, San José."},
   {id:"jcj", name:"JCJ Bike Club SG", zone:"Hatillo", phone:"+506 6060-0050",
    es:"Calle 34, 110 Belgrano, Hatillo Centro, San José.", en:"Calle 34, 110 Belgrano, Hatillo Centro, San José."}
@@ -1454,6 +1456,7 @@ function renderDealers(){
       <h3>${esc(d.name)}</h3>
       <address>${esc(L(d))}</address>
       ${d.phone ? `<a class="phone" href="${telHref(d.phone)}">${esc(d.phone)}</a>` : ""}
+      ${d.web ? `<a class="web" href="${d.web}" target="_blank" rel="noopener">${esc(d.web.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : ""}
       <div class="dealer-actions">
         ${d.phone ? `<a class="btn" href="${telHref(d.phone)}">${esc(t("call"))}</a>` : ""}
         <a class="btn ghost" href="${mapsHref(d)}" target="_blank" rel="noopener">${esc(t("directions"))}</a>
