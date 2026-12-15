@@ -546,6 +546,12 @@ details.ficha[open] summary::after{content:"–"}
           <span class="err" id="ePhone"></span>
         </div>
       </div>
+      <div class="field" id="fEmail">
+        <label for="email" data-i18n="f_email"></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@correo.com" aria-describedby="eEmail">
+        <span class="err" id="eEmail"></span>
+      </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <div class="field">
         <label for="model" data-i18n="f_model"></label>
         <select id="model" name="model"></select>
@@ -583,6 +589,7 @@ details.ficha[open] summary::after{content:"–"}
         <p id="sentTitle"></p>
         <pre id="sentText"></pre>
         <button class="btn ghost" type="button" id="copyBtn"><span data-i18n="sent_copy"></span></button>
+        <p id="sentEmail" class="muted" style="margin-top:12px"></p>
         <p id="sentDealer" class="muted" style="margin-top:12px"></p>
       </div>
     </form>
@@ -683,7 +690,10 @@ details.ficha[open] summary::after{content:"–"}
 const CONFIG = {
   // Número de WhatsApp del importador, sin "+" ni espacios. Ej: "50688887777".
   // Vacío = los formularios abren el chat de Instagram y copian el mensaje.
-  whatsapp: "",
+  whatsapp: "50670742716",
+  // Servicio de Google Apps Script (cuenta factorcostarica@gmail.com) que guarda cada cita
+  // y envía los correos de confirmación. Vacío = solo WhatsApp.
+  bookingUrl: "https://script.google.com/macros/s/AKfycbwCDRXybUA4zMWZJB_ePuzXfBbONdYHzCflWHEUvPvLtIvl1kyxFqUMVySgbuc_diwN/exec",
   instagram: "factorbikecostarica",
   // Distribuidor (se muestra en Contacto y en el pie de página).
   distributor: {name:"Topaz Lagoon", phone:"+506 8421-8013",
@@ -1125,22 +1135,25 @@ const T = {
     step3:"Visite al distribuidor y conózcala en persona.",
     fit_note:"¿Quiere un ajuste a la medida? <a href=\"#distribuidores\" data-zone=\"Escazú\">Simón Bike Fit Studio</a>, en Escazú, es uno de nuestros distribuidores y un estudio de bike fit.",
     f_type:"Quiero", f_type_test:"Programar una visita", f_type_size:"Asesoría de talla", f_type_quote:"Una cotización",
-    f_name:"Nombre completo", f_phone:"Teléfono", f_model:"Modelo", f_model_any:"Aún no sé, quiero asesoría",
+    f_name:"Nombre completo", f_phone:"Teléfono (WhatsApp)", f_email:"Correo electrónico (para su confirmación)", f_model:"Modelo", f_model_any:"Aún no sé, quiero asesoría",
     f_height:"Estatura (cm)", f_inseam:"Entrepierna (cm, opcional)", f_dealer:"Distribuidor preferido", f_dealer_any:"El que me recomienden",
     f_date:"Fecha preferida (opcional)", f_notes:"Comentarios (opcional)", f_notes_ph:"Ej.: hoy ruedo una talla 54 y busco algo para lastre.",
     f_send_wa:"Enviar por WhatsApp", f_send_ig:"Enviar por Instagram",
-    hint_wa:"Se abre WhatsApp con su mensaje listo para enviar.",
+    hint_wa:"Se abre WhatsApp con su solicitud lista para enviar a Factor, y le llega la confirmación a su correo.",
     hint_ig:"Copiamos su mensaje y abrimos nuestro chat de Instagram para que lo pegue.",
-    err_name:"Escriba su nombre.", err_phone:"Escriba un teléfono de 8 dígitos.", err_height:"Para la talla necesitamos su estatura en centímetros (entre 140 y 210).",
+    err_name:"Escriba su nombre.", err_phone:"Escriba un teléfono de 8 dígitos.", err_email:"Escriba un correo válido para enviarle la confirmación.", err_height:"Para la talla necesitamos su estatura en centímetros (entre 140 y 210).",
     sent_wa:"Listo. Abrimos WhatsApp con su mensaje.",
     sent_ig:"Mensaje copiado. Péguelo en el chat de Instagram que acabamos de abrir.",
     sent_blocked:"Su navegador bloqueó la ventana nueva. Copie el mensaje y envíelo a @factorbikecostarica.",
     sent_copy:"Copiar mensaje", copied:"Mensaje copiado",
     sent_dealer:"También puede llamar directo a {dealer}: {phone}.",
+    sent_email_wait:"Enviando su confirmación por correo…",
+    sent_email_ok:"Le enviamos la confirmación a {email}. Si no la ve, revise la carpeta de spam.",
+    sent_email_fail:"No pudimos enviar el correo de confirmación. Su solicitud por WhatsApp sí está lista.",
     msg_head_test:"Hola Factor Costa Rica, quisiera programar una visita.",
     msg_head_size:"Hola Factor Costa Rica, quisiera asesoría de talla.",
     msg_head_quote:"Hola Factor Costa Rica, quisiera una cotización.",
-    m_name:"Nombre", m_phone:"Teléfono", m_model:"Modelo", m_height:"Estatura", m_inseam:"Entrepierna", m_dealer:"Distribuidor", m_date:"Fecha preferida", m_notes:"Comentarios",
+    m_name:"Nombre", m_phone:"Teléfono", m_email:"Correo", m_model:"Modelo", m_height:"Estatura", m_inseam:"Entrepierna", m_dealer:"Distribuidor", m_date:"Fecha preferida", m_notes:"Comentarios",
     p1_t:"Fábrica propia", p1:"Factor diseña, prototipa y fabrica sus propios cuadros, con control total sobre cada detalle.",
     p2_t:"Probada en competencia", p2:"Desarrollada con atletas de WorldTour, gravel, triatlón y pista.",
     p3_t:"Componentes de primer nivel", p3:"Armadas con SRAM o Shimano y ruedas Black Inc.",
@@ -1205,22 +1218,25 @@ const T = {
     step3:"Visit the retailer and see it in person.",
     fit_note:"Want a full bike fit? <a href=\"#distribuidores\" data-zone=\"Escazú\">Simón Bike Fit Studio</a> in Escazú is one of our retailers and a bike fit studio.",
     f_type:"I'd like", f_type_test:"A visit", f_type_size:"Sizing advice", f_type_quote:"A quote",
-    f_name:"Full name", f_phone:"Phone", f_model:"Model", f_model_any:"Not sure yet, I'd like advice",
+    f_name:"Full name", f_phone:"Phone (WhatsApp)", f_email:"Email (for your confirmation)", f_model:"Model", f_model_any:"Not sure yet, I'd like advice",
     f_height:"Height (cm)", f_inseam:"Inseam (cm, optional)", f_dealer:"Preferred retailer", f_dealer_any:"Whichever you recommend",
     f_date:"Preferred date (optional)", f_notes:"Comments (optional)", f_notes_ph:"E.g. I ride a size 54 today and want something for gravel.",
     f_send_wa:"Send on WhatsApp", f_send_ig:"Send on Instagram",
-    hint_wa:"WhatsApp opens with your message ready to send.",
+    hint_wa:"WhatsApp opens with your request ready to send to Factor, and a confirmation goes to your email.",
     hint_ig:"We copy your message and open our Instagram chat so you can paste it.",
-    err_name:"Enter your name.", err_phone:"Enter an 8-digit phone number.", err_height:"For sizing we need your height in centimetres (140 to 210).",
+    err_name:"Enter your name.", err_phone:"Enter an 8-digit phone number.", err_email:"Enter a valid email so we can send your confirmation.", err_height:"For sizing we need your height in centimetres (140 to 210).",
     sent_wa:"Done. WhatsApp is open with your message.",
     sent_ig:"Message copied. Paste it into the Instagram chat we just opened.",
     sent_blocked:"Your browser blocked the new window. Copy the message and send it to @factorbikecostarica.",
     sent_copy:"Copy message", copied:"Message copied",
     sent_dealer:"You can also call {dealer} directly: {phone}.",
+    sent_email_wait:"Sending your email confirmation…",
+    sent_email_ok:"We sent your confirmation to {email}. If you don't see it, check your spam folder.",
+    sent_email_fail:"We couldn't send the email confirmation. Your WhatsApp request is ready.",
     msg_head_test:"Hi Factor Costa Rica, I'd like to schedule a visit.",
     msg_head_size:"Hi Factor Costa Rica, I'd like sizing advice.",
     msg_head_quote:"Hi Factor Costa Rica, I'd like a quote.",
-    m_name:"Name", m_phone:"Phone", m_model:"Model", m_height:"Height", m_inseam:"Inseam", m_dealer:"Retailer", m_date:"Preferred date", m_notes:"Comments",
+    m_name:"Name", m_phone:"Phone", m_email:"Email", m_model:"Model", m_height:"Height", m_inseam:"Inseam", m_dealer:"Retailer", m_date:"Preferred date", m_notes:"Comments",
     p1_t:"Own factory", p1:"Factor designs, prototypes and manufactures its own frames, with full control over every detail.",
     p2_t:"Race proven", p2:"Developed with WorldTour, gravel, triathlon and track athletes.",
     p3_t:"Top-tier components", p3:"Built with SRAM or Shimano and Black Inc wheels.",
@@ -1689,7 +1705,7 @@ function fieldError(wrapId, errId, msg){
 function buildMessage(data){
   const lines = [t("msg_head_" + data.type)];
   const add = (k, v) => { if (v) lines.push(t(k) + ": " + v); };
-  add("m_name", data.name); add("m_phone", data.phone);
+  add("m_name", data.name); add("m_phone", data.phone); add("m_email", data.email);
   add("m_model", data.model ? "FACTOR " + byId(data.model).name : t("f_model_any"));
   add("m_height", data.height && data.height + " cm"); add("m_inseam", data.inseam && data.inseam + " cm");
   const d = DEALERS.find(x => x.id === data.dealer);
@@ -1706,11 +1722,26 @@ function onSubmit(e){
   const ok = [
     fieldError("fName","eName", data.name.length < 2 ? t("err_name") : ""),
     fieldError("fPhone","ePhone", digits.length !== 8 ? t("err_phone") : ""),
+    fieldError("fEmail","eEmail", CONFIG.bookingUrl && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email) ? t("err_email") : ""),
     fieldError("fHeight","eHeight", (data.type === "size" || data.height) && !(h >= 140 && h <= 210) ? t("err_height") : "")
   ];
   if (ok.includes(false)) { const bad = $(".field.invalid input"); if (bad) bad.focus(); return; }
   data.phone = digits.slice(0,4) + "-" + digits.slice(4);
   const text = buildMessage(data);
+  const mailStatus = $("#sentEmail");
+  mailStatus.textContent = "";
+  if (CONFIG.bookingUrl && !data.website) {
+    mailStatus.textContent = t("sent_email_wait");
+    const dl = DEALERS.find(x => x.id === data.dealer), m = data.model ? byId(data.model) : null;
+    const payload = {type:data.type, typeLabel:t("f_type_" + data.type), name:data.name, phone:data.phone, email:data.email,
+      model: m ? "FACTOR " + m.name : t("f_model_any"), dealer: dl ? dl.name : t("f_dealer_any"), dealerPhone: dl ? dl.phone : "",
+      date:data.date, height:data.height, inseam:data.inseam, notes:data.notes, lang, website:data.website || ""};
+    // text/plain evita la verificación previa (CORS) que Apps Script no responde
+    fetch(CONFIG.bookingUrl, {method:"POST", body:JSON.stringify(payload)})
+      .then(r => r.json())
+      .then(j => { mailStatus.textContent = j.ok ? t("sent_email_ok").replace("{email}", data.email) : t("sent_email_fail"); })
+      .catch(() => { mailStatus.textContent = t("sent_email_fail"); });
+  }
   sendMessage(text).then(res => {
     $("#sentTitle").textContent = !res.opened ? t("sent_blocked") : res.ch === "wa" ? t("sent_wa") : t("sent_ig");
     $("#sentText").textContent = text;
