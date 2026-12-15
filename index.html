@@ -717,8 +717,6 @@ const PHOTOS = {
   "raiden": SHOP + "files/RAIDEN-Track-cb-wSIXTYTrack-4472x4472.png?v=1722246281"
 };
 /* ---------- modelos disponibles en Costa Rica: colores, configuraciones y precios (de factorbikescr.com/tienda) ---------- */
-const CR = "https://factorbikescr.com/wp-content/uploads/2026/02/";
-const SHOP_CR = "https://factorbikescr.com/producto/";
 // Fotos de Factor: versión liviana para la lista y grande para la ficha
 const FX = (file, w) => SHOP + "files/" + file + "?width=" + w;
 const fx = (name, sw, file) => ({name, sw, small:FX(file, 800), large:FX(file, 1600)});
@@ -730,10 +728,10 @@ const SBS = "https://cdn.shopify.com/s/files/1/0927/8377/1979/files/";
 const sbs = (name, sw, file) => ({name, sw, small:SBS + file + "?v=1780663607&width=800", large:SBS + file + "?v=1780663607&width=1600", fix:true});
 const cf = (name, sw, path) => ({name, sw, small:CF + path + "?w=800", large:CF + path + "?w=1600", wide:true});
 const ONE_COLORS = [
-  {name:"Nimbus Grey", sw:"linear-gradient(135deg,#F1F1F1 50%,#6C7073 50%)", small:CR+"ONE-CB-NimbusGrey-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-NimbusGrey-UT-62-4472x4472-1.webp"},
-  {name:"Silverstone", sw:"linear-gradient(135deg,#D2D2D4 50%,#5EC6B7 50%)", small:CR+"ONE-CB-Silverstone-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-Silverstone-UT-62-4472x4472-1.webp"},
-  {name:"Onyx Black", sw:"#1F1F21", small:CR+"ONE-CB-OnyxBlack-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-OnyxBlack-UT-62-4472x4472-1.webp"},
-  {name:"Blush", sw:"linear-gradient(135deg,#F3B8D5 50%,#F1E29A 50%)", small:CR+"ONE-CB-Blush-UT-62-4472x4472-1-768x768.webp", large:CR+"ONE-CB-Blush-UT-62-4472x4472-1.webp"}
+  fx("Nimbus Grey", "linear-gradient(135deg,#F1F1F1 50%,#6C7073 50%)", "ONE-CB-NimbusGrey-UT-62-4472x4472.png"),
+  fx("Silverstone", "linear-gradient(135deg,#D2D2D4 50%,#5EC6B7 50%)", "ONE-CB-Silverstone-UT-62-4472x4472.png"),
+  fx("Onyx Black", "#1F1F21", "ONE-CB-OnyxBlack-UT-62-4472x4472.png"),
+  fx("Blush", "linear-gradient(135deg,#F3B8D5 50%,#F1E29A 50%)", "ONE-CB-Blush-UT-62-4472x4472.png")
 ];
 
 /* Grupos de componentes (de las fichas técnicas). g = nombre, m = marchas, p = platos, c = cassette, d = discos */
@@ -768,10 +766,10 @@ const STOCK_CR = {
     pdf: "fichas/ficha-one.pdf",
     builds: [
       {...FS_ROAD, price:8587},
-      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:14581, group:"ultegra", url:SHOP_CR+"one-shimano-ultegra/"},
-      {es:"SRAM Force E1 con potenciómetro", en:"SRAM Force E1 with power meter", price:14824, group:"force", url:SHOP_CR+"one-shimano-sram-force-e1-new-power-meter/"},
-      {es:"Shimano Dura-Ace", en:"Shimano Dura-Ace", price:16889, group:"duraace", url:SHOP_CR+"one-shimano-ultegra-copia/"},
-      {es:"SRAM Red E1 con potenciómetro", en:"SRAM Red E1 with power meter", price:17254, group:"red", url:SHOP_CR+"one-sram-red-e1-new-power-meter/"},
+      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:14581, group:"ultegra"},
+      {es:"SRAM Force E1 con potenciómetro", en:"SRAM Force E1 with power meter", price:14824, group:"force"},
+      {es:"Shimano Dura-Ace", en:"Shimano Dura-Ace", price:16889, group:"duraace"},
+      {es:"SRAM Red E1 con potenciómetro", en:"SRAM Red E1 with power meter", price:17254, group:"red"},
       {es:"Campagnolo Super Record", en:"Campagnolo Super Record", price:17617}
     ],
     specs: [
@@ -793,7 +791,7 @@ const STOCK_CR = {
   "ostro-vam": {
     colors: [
       fx("Arctic Chrome", "linear-gradient(135deg,#F4F4F4,#B9BDC2)", "ostro-v2-CB-Arctic-Chrome-Red-4472x4472.png"),
-      fx("Terracotta", "#C0602F", "ostro-v2-CB-Terracotta_Orange-DuraAce-4472x4472.png"),
+      fx("Terracotta Orange", "#C0602F", "ostro-v2-CB-Terracotta_Orange-DuraAce-4472x4472.png"),
       fx("Geometric", "linear-gradient(135deg,#76787C 50%,#E3DC45 50%)", "ostro-v2-Geometric-RedPM-wBlack4858-ds-4472x4472.png"),
       {...fx("Gloss Chrome", "linear-gradient(135deg,#6E7075,#141416)", "ostro-v2-Gloss-Chrome-CB-Ultegra-wBlack4858-4472x4472.png"), stock:1}
     ],
@@ -801,10 +799,10 @@ const STOCK_CR = {
     pdf: "fichas/ficha-ostro-vam.pdf",
     builds: [
       {...FS_ROAD, price:6779},
-      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:12656, group:"ultegra", url:SHOP_CR+"ostro-vam-shimano-ultegra/"},
+      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:12656, group:"ultegra"},
       {es:"Shimano Dura-Ace", en:"Shimano Dura-Ace", price:14944, group:"duraace"},
-      {es:"SRAM Force E1 con potenciómetro", en:"SRAM Force E1 with power meter", price:12995, group:"force", url:SHOP_CR+"ostro-vam-sram-force-w-power-meter/"},
-      {es:"SRAM Red E1 con potenciómetro", en:"SRAM Red E1 with power meter", price:15255, group:"red", url:SHOP_CR+"ostro-vam-sram-red-e1new-power-meter/"}
+      {es:"SRAM Force E1 con potenciómetro", en:"SRAM Force E1 with power meter", price:12995, group:"force"},
+      {es:"SRAM Red E1 con potenciómetro", en:"SRAM Red E1 with power meter", price:15255, group:"red"}
     ],
     specs: [
       ["spec_frame","TeXtreme®, Toray® y fibra de carbono a base de brea Nippon Graphite®."],
@@ -824,17 +822,17 @@ const STOCK_CR = {
   },
   "monza": {
     colors: [
-      {name:"Steel Green", sw:"#3DB0A1", small:CR+"MONZA-CB-SteelGreen-Ultegra-4472x4472-1.png", large:CR+"MONZA-CB-SteelGreen-Ultegra-4472x4472-1.png"},
-      {name:"Solar Blue", sw:"#2C6CD6", small:CR+"MONZA-CB-SolarBlue-Ultegra-4472x4472-1-768x768.webp", large:CR+"MONZA-CB-SolarBlue-Ultegra-4472x4472-1.webp", stock:2},
-      {name:"Pearl White", sw:"#F3F2EF", small:CR+"MONZA-CB-PearlWhite-Ultegra-4472x4472-1-768x768.webp", large:CR+"MONZA-CB-PearlWhite-Ultegra-4472x4472-1.webp"},
+      fx("Steel Green", "#3DB0A1", "MONZA-CB-SteelGreen-Ultegra-4472x4472.png"),
+      {...fx("Solar Blue", "#2C6CD6", "MONZA-CB-SolarBlue-Ultegra-4472x4472.png"), stock:2},
+      fx("Pearl White", "#F3F2EF", "MONZA-CB-PearlWhite-Ultegra-4472x4472.png"),
       fx("Anodized Black", "linear-gradient(135deg,#5A5C61,#1C1D20)", "MONZA-CB-AnodizedBlack-Force-4472x4472.png")
     ],
     sizes: ["45", "49", "52", "54", "56"],
     pdf: "fichas/ficha-monza.pdf",
     builds: [
       {...FS_ROAD, price:4632},
-      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:8509, group:"ultegra", url:SHOP_CR+"ostro-vam-ultegra/"},
-      {es:"SRAM Force E1 con potenciómetro", en:"SRAM Force E1 with power meter", price:8747, group:"force", url:SHOP_CR+"monza-force-e1-new-power-meter/"}
+      {es:"Shimano Ultegra", en:"Shimano Ultegra", price:8509, group:"ultegra"},
+      {es:"SRAM Force E1 con potenciómetro", en:"SRAM Force E1 with power meter", price:8747, group:"force"}
     ],
     specs: [
       ["spec_frame","Fibra de carbono a base de PAN Toray® y Nippon Graphite®."],
@@ -942,8 +940,7 @@ const STOCK_CR = {
     colors: [
       fx("Nimbus Grey", ONE_COLORS[0].sw, "ONE-SP-CB-NimbusGrey-RED-BI62-4472x4472.png"),
       fx("Silverstone", ONE_COLORS[1].sw, "ONE-SP-CB-Silverstone-RED-BI62-4472x4472.png"),
-      fx("Onyx Black", ONE_COLORS[2].sw, "ONE-SP-CB-OnyxBlack-RED-BI62-4472x4472.png"),
-      {name:"Blush", sw:ONE_COLORS[3].sw, hex:"#E58BB8"}
+      fx("Onyx Black", ONE_COLORS[2].sw, "ONE-SP-CB-OnyxBlack-RED-BI62-4472x4472.png")
     ],
     sizes: ["47", "52", "54", "56", "58"],
     builds: [
