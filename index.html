@@ -1721,7 +1721,7 @@ function buildMessage(data){
   add("m_model", data.model ? "FACTOR " + byId(data.model).name : t("f_model_any"));
   add("m_height", data.height && data.height + " cm"); add("m_inseam", data.inseam && data.inseam + " cm");
   const d = DEALERS.find(x => x.id === data.dealer);
-  add("m_dealer", d ? d.name : t("f_dealer_any"));
+  add("m_dealer", d ? d.name + " (" + d.phone + ")" : t("f_dealer_any"));
   add("m_date", data.date); add("m_notes", data.notes);
   return lines.join("\n");
 }
