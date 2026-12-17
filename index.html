@@ -18,6 +18,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics (propiedad factorbikescr.com, cuenta factorcostarica@gmail.com) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1MS982DG8V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-1MS982DG8V");</script>
 <title>Bicicletas FACTOR Costa Rica: ruta, gravel y triatlón · Importadores oficiales</title>
 <meta name="description" content="Bicicletas FACTOR en Costa Rica: ruta, gravel, montaña, triatlón y pista. Precios con IVA, cinco distribuidores en San José (Escazú, Curridabat, Moravia, Hatillo), asesoría de talla y visitas por WhatsApp.">
 <meta property="og:title" content="FACTOR Bikes Costa Rica">
@@ -673,6 +676,7 @@ details.ficha[open] summary::after{content:"–"}
     <div class="legal">
       <span>© <span id="year">2026</span> Factor Bikes Costa Rica · <span id="footDistrib"></span></span>
       <span data-i18n="foot_legal"></span>
+      <span data-i18n="foot_privacy"></span>
     </div>
   </div>
 </footer>
@@ -1179,6 +1183,7 @@ const T = {
     foot_about:"Importadores y distribuidores oficiales de bicicletas FACTOR en Costa Rica.",
     foot_support:"Soporte", foot_register:"Registrar su bicicleta", foot_warranty:"Garantía Factor", foot_manuals:"Manuales", foot_follow:"Síganos",
     foot_legal:"FACTOR y los nombres de sus modelos son marcas de Factor Bikes.",
+    foot_privacy:"Usamos Google Analytics para medir las visitas de forma anónima.",
     band_alt:"Ciclista en una FACTOR OSTRO VAM en una carretera de montaña.",
     pick_title:"Elija su bici", size_label:"Talla", size_choose:"Elija su talla", build_choose:"Elija la configuración",
     pick_hint:"Elija la talla y la configuración para ver el precio y las especificaciones.", pick_hint_build:"Elija la configuración para ver el precio.",
@@ -1262,6 +1267,7 @@ const T = {
     foot_about:"Official importers and distributors of FACTOR bikes in Costa Rica.",
     foot_support:"Support", foot_register:"Register your bike", foot_warranty:"Factor warranty", foot_manuals:"Manuals", foot_follow:"Follow us",
     foot_legal:"FACTOR and its model names are trademarks of Factor Bikes.",
+    foot_privacy:"We use Google Analytics to measure visits anonymously.",
     band_alt:"A rider on a FACTOR OSTRO VAM on a mountain road.",
     pick_title:"Pick your bike", size_label:"Size", size_choose:"Choose your size", build_choose:"Choose a build",
     pick_hint:"Choose a size and build to see the price and specifications.", pick_hint_build:"Choose a build to see the price.",
@@ -1398,7 +1404,10 @@ function fallbackCopy(text){
   ta.remove(); return ok;
 }
 function channel(){ return CONFIG.whatsapp ? "wa" : "ig"; }
-function sendMessage(text){
+// Estadísticas: eventos de Google Analytics (ver guía de administración)
+function track(name, params){ try { if (window.gtag) gtag("event", name, params || {}); } catch(e) {} }
+function sendMessage(text, origen){
+  track(channel() === "wa" ? "whatsapp_click" : "instagram_click", {origen: origen || "mensaje"});
   if (channel() === "wa") {
     const w = window.open("https://wa.me/" + CONFIG.whatsapp.replace(/\D/g,"") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     return Promise.resolve({ch:"wa", opened: w !== null});
@@ -1754,7 +1763,8 @@ function onSubmit(e){
       .then(j => { mailStatus.textContent = j.ok ? t("sent_email_ok").replace("{email}", data.email) : t("sent_email_fail"); })
       .catch(() => { mailStatus.textContent = t("sent_email_fail"); });
   }
-  sendMessage(text).then(res => {
+  track("generate_lead", {tipo: data.type, modelo: data.model ? "FACTOR " + byId(data.model).name : "sin modelo", distribuidor: (DEALERS.find(x => x.id === data.dealer) || {}).name || "cualquiera"});
+  sendMessage(text, "formulario").then(res => {
     $("#sentTitle").textContent = !res.opened ? t("sent_blocked") : res.ch === "wa" ? t("sent_wa") : t("sent_ig");
     $("#sentText").textContent = text;
     const d = DEALERS.find(x => x.id === data.dealer);
@@ -1768,7 +1778,7 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-model],[data-cat],[data-zone],[data-terrain],[data-quote],[data-schedule],[data-type],[data-footcat],[data-swatch],[data-build]");
   if (!el) return;
   if (el.dataset.swatch) { pickColor(Number(el.dataset.swatch)); return; }
-  if (el.dataset.model) { openDrawer(el.dataset.model); return; }
+  if (el.dataset.model) { const mm = byId(el.dataset.model); track("ver_modelo", {modelo: mm ? "FACTOR " + mm.name : el.dataset.model}); openDrawer(el.dataset.model); return; }
   if (el.dataset.cat) { activeCat = el.dataset.cat; renderFilters(); renderModels(); return; }
   if (el.dataset.footcat) { activeCat = el.dataset.footcat; renderFilters(); renderModels(); $("#bicicletas").scrollIntoView(); return; }
   if (el.dataset.zone) { activeZone = el.dataset.zone; renderDealers(); if (el.tagName === "A") { e.preventDefault(); $("#distribuidores").scrollIntoView(); } return; }
@@ -1776,7 +1786,8 @@ document.addEventListener("click", e => {
   if (el.dataset.quote) {
     const m = byId(el.dataset.quote), sum = stockSummary(m.id), det = sum ? summaryText(sum) : "";
     const msg = det ? t("quote_msg_any").replace("{model}", m.name).replace("{details}", det) : t("quote_msg").replace("{model}", m.name);
-    sendMessage(msg).then(res => { if (res.ch === "ig") toast(res.opened ? t("toast_ig") : t("sent_blocked")); });
+    track("cotizar", {modelo: "FACTOR " + m.name});
+    sendMessage(msg, "cotizar").then(res => { if (res.ch === "ig") toast(res.opened ? t("toast_ig") : t("sent_blocked")); });
     return;
   }
   if (el.dataset.schedule) {
@@ -1793,7 +1804,17 @@ $("#scrim").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawer(); closeMenu(); } trapFocus(e); });
 $("#leadForm").addEventListener("submit", onSubmit);
 $("#copyBtn").addEventListener("click", () => copyText($("#sentText").textContent).then(() => toast(t("copied"))));
-$("#dealerAsk").addEventListener("click", () => sendMessage(t("dealer_msg")).then(res => { if (res.ch === "ig") toast(res.opened ? t("toast_ig") : t("sent_blocked")); }));
+// Clics en enlaces de contacto (WhatsApp, Instagram, llamar, cómo llegar)
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  const h = a.getAttribute("href"), card = a.closest(".dealer, #distrib"), who = card && card.querySelector("h3") ? card.querySelector("h3").textContent : "";
+  if (h.startsWith("tel:")) track("llamar", {distribuidor: who || "Factor", telefono: h.slice(4)});
+  else if (h.includes("google.com/maps")) track("como_llegar", {distribuidor: who || "Factor"});
+  else if (h.includes("wa.me/")) track("whatsapp_click", {origen: "enlace"});
+  else if (h.includes("instagram.com")) track("instagram_click", {origen: "enlace"});
+}, true);
+$("#dealerAsk").addEventListener("click", () => sendMessage(t("dealer_msg"), "distribuidores").then(res => { if (res.ch === "ig") toast(res.opened ? t("toast_ig") : t("sent_blocked")); }));
 $("#langBtn").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";
   try { localStorage.setItem("fcr-lang", lang); } catch(e) {}
