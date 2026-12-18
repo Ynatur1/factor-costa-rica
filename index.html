@@ -1191,7 +1191,7 @@ const T = {
     last_one:"Última unidad", last_n:"Últimas {n} unidades", last_units:"Últimas unidades", distrib_by:"Distribuido por",
     w_color:"color", w_size:"talla", w_build:"configuración",
     quote_msg_any:"Hola Factor Costa Rica, me interesa la FACTOR {model}: {details}. ¿Me confirman disponibilidad y precio?",
-    ficha_title:"Ficha técnica", ficha_lang:"Especificaciones de la ficha técnica de Costa Rica.", pdf:"Descargar ficha técnica (PDF)", teeth:"dientes",
+    ficha_title:"Ficha técnica", ficha_lang:"Especificaciones de la ficha técnica de Costa Rica.", pdf:"Descargar ficha técnica (PDF)", pdf_req:"Pedir ficha técnica por WhatsApp", ficha_msg:"Hola Factor Costa Rica, ¿me pueden enviar la ficha técnica de la FACTOR {model}?", teeth:"dientes",
     spec_frame:"Cuadro", spec_fork:"Horquilla", spec_shock:"Amortiguador trasero", spec_post:"Tija de sillín", spec_clamp:"Sujeción del sillín",
     spec_bar:"Manillar", spec_headset:"Juego de dirección", spec_headtube:"Diámetro del tubo de dirección", spec_cables:"Guiado de cables",
     spec_shift:"Compatibilidad de cambios", spec_brake:"Frenos", spec_rotor:"Tamaño máximo del disco", spec_ring:"Plato máximo",
@@ -1275,7 +1275,7 @@ const T = {
     last_one:"Last one", last_n:"Last {n} left", last_units:"Last units", distrib_by:"Distributed by",
     w_color:"colour", w_size:"size", w_build:"build",
     quote_msg_any:"Hi Factor Costa Rica, I'm interested in the FACTOR {model}: {details}. Can you confirm availability and price?",
-    ficha_title:"Technical specifications", ficha_lang:"Specifications from the Costa Rica spec sheet (in Spanish).", pdf:"Download spec sheet (PDF)", teeth:"T",
+    ficha_title:"Technical specifications", ficha_lang:"Specifications from the Costa Rica spec sheet (in Spanish).", pdf:"Download spec sheet (PDF)", pdf_req:"Request spec sheet on WhatsApp", ficha_msg:"Hi Factor Costa Rica, could you send me the spec sheet for the FACTOR {model}?", teeth:"T",
     spec_frame:"Frame", spec_fork:"Fork", spec_shock:"Rear shock", spec_post:"Seatpost", spec_clamp:"Saddle clamp",
     spec_bar:"Handlebar", spec_headset:"Headset", spec_headtube:"Head tube diameter", spec_cables:"Cable routing",
     spec_shift:"Drivetrain compatibility", spec_brake:"Brakes", spec_rotor:"Max rotor size", spec_ring:"Max chainring",
@@ -1554,19 +1554,22 @@ function groupRows(key){
        + `<dt>${esc(t("spec_rings"))}</dt><dd>${esc(g.p)} ${esc(t("teeth"))}</dd><dt>${esc(t("spec_cassette"))}</dt><dd>${esc(g.c)}</dd>`
        + `<dt>${esc(t("spec_rotors"))}</dt><dd>${esc(g.d)}</dd>`;
 }
+// Ficha técnica: descarga el PDF de la carpeta fichas/; si el modelo no tiene, ofrece pedirla por WhatsApp
+function pdfRequest(id){ return `<button class="btn ghost pdf-btn" type="button" data-fichareq="${id}">${esc(t("pdf_req"))}</button>`; }
 function pdfLink(id){
-  const s = STOCK_CR[id]; if (!s) return "";
+  const s = STOCK_CR[id]; if (!s) return pdfRequest(id);
   const b = s.builds && s.builds[selBuild];
   const url = (b && b.pdf) || s.pdf || (s.builds || []).map(x => x.pdf).find(Boolean);
-  if (!url) return "";
-  if (pdfOk[url] === false) return "";
+  if (!url) return pdfRequest(id);
+  if (pdfOk[url] === false) return pdfRequest(id);
   if (pdfOk[url] === undefined) {
     pdfOk[url] = "checking";
     fetch(url, {method:"HEAD"}).then(r => { pdfOk[url] = r.ok; }).catch(() => { pdfOk[url] = false; })
       .then(() => { if (openId === id) refreshPdf(); });
     return "";
   }
-  return pdfOk[url] === true ? `<a class="btn ghost pdf-btn" href="${url}" target="_blank" rel="noopener">${esc(t("pdf"))}</a>` : "";
+  const m = byId(id), fname = "Ficha tecnica FACTOR " + url.replace(/^fichas\/ficha-|\.pdf$/g, "").replace(/-/g, " ").toUpperCase() + ".pdf";
+  return pdfOk[url] === true ? `<a class="btn ghost pdf-btn" href="${url}" download="${esc(fname)}" data-ficha="${esc(m ? m.name : id)}">${esc(t("pdf"))}</a>` : "";
 }
 function refreshPdf(){ const box = $("#dPdf"); if (box) box.innerHTML = pdfLink(openId); }
 /* Resultado: el precio y las especificaciones solo aparecen cuando el cliente eligió talla (si aplica) y configuración */
@@ -1637,8 +1640,7 @@ function fillDrawer(id){
     <ul class="facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
     <div class="ideal"><strong>${esc(t("ideal"))}</strong>${esc(c.ideal)}</div>
     ${ficha}
-    <div id="dPdf">${pdfLink(m.id)}</div>
-    <a class="ext" href="${m.url}" target="_blank" rel="noopener">${esc(t("specs"))}</a>`;
+    <div id="dPdf">${pdfLink(m.id)}</div>`;
 }
 function refreshResult(){
   const m = byId(openId), s = STOCK_CR[openId]; if (!m || !s) return;
@@ -1775,6 +1777,8 @@ function onSubmit(e){
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
+  const fr = e.target.closest("[data-fichareq]");
+  if (fr) { const fm = byId(fr.dataset.fichareq); track("pedir_ficha", {modelo: "FACTOR " + fm.name}); sendMessage(t("ficha_msg").replace("{model}", fm.name), "ficha").then(res => { if (res.ch === "ig") toast(res.opened ? t("toast_ig") : t("sent_blocked")); }); return; }
   const el = e.target.closest("[data-model],[data-cat],[data-zone],[data-terrain],[data-quote],[data-schedule],[data-type],[data-footcat],[data-swatch],[data-build]");
   if (!el) return;
   if (el.dataset.swatch) { pickColor(Number(el.dataset.swatch)); return; }
@@ -1809,7 +1813,8 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a) return;
   const h = a.getAttribute("href"), card = a.closest(".dealer, #distrib"), who = card && card.querySelector("h3") ? card.querySelector("h3").textContent : "";
-  if (h.startsWith("tel:")) track("llamar", {distribuidor: who || "Factor", telefono: h.slice(4)});
+  if (a.dataset.ficha) track("descargar_ficha", {modelo: "FACTOR " + a.dataset.ficha, archivo: h});
+  else if (h.startsWith("tel:")) track("llamar", {distribuidor: who || "Factor", telefono: h.slice(4)});
   else if (h.includes("google.com/maps")) track("como_llegar", {distribuidor: who || "Factor"});
   else if (h.includes("wa.me/")) track("whatsapp_click", {origen: "enlace"});
   else if (h.includes("instagram.com")) track("instagram_click", {origen: "enlace"});
