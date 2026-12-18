@@ -338,6 +338,7 @@ footer button.linkish{background:none;border:0;padding:0;cursor:pointer;color:#D
 footer button.linkish:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
 .foot-brand .brand-word{color:#fff;font-size:2.4rem}
 .foot-brand p{margin:12px 0 0;max-width:38ch}
+.foot-models{margin:36px 0 0;line-height:2}.foot-models a{margin-right:18px;white-space:nowrap}.mp-link{margin:14px 0 0}
 .legal{margin-top:48px;padding-top:24px;border-top:1px solid #3A393C;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#A4A3A7;font-size:.88rem}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1 / -1}}
 
@@ -673,6 +674,7 @@ details.ficha[open] summary::after{content:"–"}
         </ul>
       </div>
     </div>
+    <p class="foot-models"><a href="/one/">FACTOR ONE</a><a href="/ostro-vam/">FACTOR OSTRO VAM</a><a href="/monza/">FACTOR MONZA</a><a href="/o2-vam/">FACTOR O2 VAM</a><a href="/elara/">FACTOR ELARA</a><a href="/sarana/">FACTOR SARANA</a><a href="/aluto/">FACTOR ALUTO</a><a href="/lando-xc-fox/">FACTOR LANDO XC FOX</a><a href="/one-sp/">FACTOR ONE SP</a><a href="/slick/">FACTOR SLiCK</a><a href="/hanzo/">FACTOR HANZŌ</a><a href="/hanzo-track/">FACTOR HANZŌ TRACK</a><a href="/raiden/">FACTOR RAIDEN</a></p>
     <div class="legal">
       <span>© <span id="year">2026</span> Factor Bikes Costa Rica · <span id="footDistrib"></span></span>
       <span data-i18n="foot_legal"></span>
@@ -1191,7 +1193,7 @@ const T = {
     last_one:"Última unidad", last_n:"Últimas {n} unidades", last_units:"Últimas unidades", distrib_by:"Distribuido por",
     w_color:"color", w_size:"talla", w_build:"configuración",
     quote_msg_any:"Hola Factor Costa Rica, me interesa la FACTOR {model}: {details}. ¿Me confirman disponibilidad y precio?",
-    ficha_title:"Ficha técnica", ficha_lang:"Especificaciones de la ficha técnica de Costa Rica.", pdf:"Descargar ficha técnica (PDF)", pdf_req:"Pedir ficha técnica por WhatsApp", ficha_msg:"Hola Factor Costa Rica, ¿me pueden enviar la ficha técnica de la FACTOR {model}?", teeth:"dientes",
+    ficha_title:"Ficha técnica", ficha_lang:"Especificaciones de la ficha técnica de Costa Rica.", pdf:"Descargar ficha técnica (PDF)", pdf_req:"Pedir ficha técnica por WhatsApp", model_page:"Página completa del modelo", ficha_msg:"Hola Factor Costa Rica, ¿me pueden enviar la ficha técnica de la FACTOR {model}?", teeth:"dientes",
     spec_frame:"Cuadro", spec_fork:"Horquilla", spec_shock:"Amortiguador trasero", spec_post:"Tija de sillín", spec_clamp:"Sujeción del sillín",
     spec_bar:"Manillar", spec_headset:"Juego de dirección", spec_headtube:"Diámetro del tubo de dirección", spec_cables:"Guiado de cables",
     spec_shift:"Compatibilidad de cambios", spec_brake:"Frenos", spec_rotor:"Tamaño máximo del disco", spec_ring:"Plato máximo",
@@ -1275,7 +1277,7 @@ const T = {
     last_one:"Last one", last_n:"Last {n} left", last_units:"Last units", distrib_by:"Distributed by",
     w_color:"colour", w_size:"size", w_build:"build",
     quote_msg_any:"Hi Factor Costa Rica, I'm interested in the FACTOR {model}: {details}. Can you confirm availability and price?",
-    ficha_title:"Technical specifications", ficha_lang:"Specifications from the Costa Rica spec sheet (in Spanish).", pdf:"Download spec sheet (PDF)", pdf_req:"Request spec sheet on WhatsApp", ficha_msg:"Hi Factor Costa Rica, could you send me the spec sheet for the FACTOR {model}?", teeth:"T",
+    ficha_title:"Technical specifications", ficha_lang:"Specifications from the Costa Rica spec sheet (in Spanish).", pdf:"Download spec sheet (PDF)", pdf_req:"Request spec sheet on WhatsApp", model_page:"Full model page (Spanish)", ficha_msg:"Hi Factor Costa Rica, could you send me the spec sheet for the FACTOR {model}?", teeth:"T",
     spec_frame:"Frame", spec_fork:"Fork", spec_shock:"Rear shock", spec_post:"Seatpost", spec_clamp:"Saddle clamp",
     spec_bar:"Handlebar", spec_headset:"Headset", spec_headtube:"Head tube diameter", spec_cables:"Cable routing",
     spec_shift:"Drivetrain compatibility", spec_brake:"Brakes", spec_rotor:"Max rotor size", spec_ring:"Max chainring",
@@ -1642,7 +1644,8 @@ function fillDrawer(id){
     <ul class="facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
     <div class="ideal"><strong>${esc(t("ideal"))}</strong>${esc(c.ideal)}</div>
     ${ficha}
-    <div id="dPdf">${pdfLink(m.id)}</div>`;
+    <div id="dPdf">${pdfLink(m.id)}</div>
+    <p class="mp-link"><a href="/${m.id}/">${esc(t("model_page"))}</a></p>`;
 }
 function refreshResult(){
   const m = byId(openId), s = STOCK_CR[openId]; if (!m || !s) return;
@@ -1838,6 +1841,8 @@ function fromHash(){
   if (m && byId(m[1])) openDrawer(m[1], false); else if (openId) closeDrawer();
 }
 addEventListener("hashchange", fromHash);
+// Desde la página de un modelo (/?modelo=id#prueba): preselecciona el modelo en el formulario
+(() => { const q = new URLSearchParams(location.search).get("modelo"); if (q && byId(q)) setTimeout(() => goToForm("test", q), 400); })();
 
 /* ---------- init ---------- */
 $("#year").textContent = new Date().getFullYear();
