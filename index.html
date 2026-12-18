@@ -1556,10 +1556,12 @@ function groupRows(key){
 }
 // Ficha técnica: descarga el PDF de la carpeta fichas/; si el modelo no tiene, ofrece pedirla por WhatsApp
 function pdfRequest(id){ return `<button class="btn ghost pdf-btn" type="button" data-fichareq="${id}">${esc(t("pdf_req"))}</button>`; }
+// Fichas de modelos sin inventario en STOCK_CR
+const FICHAS = {"o2-vam":"fichas/ficha-o2-vam.pdf", "sarana":"fichas/ficha-sarana.pdf", "aluto":"fichas/ficha-aluto.pdf", "one-sp":"fichas/ficha-one-sp.pdf", "hanzo":"fichas/ficha-hanzo.pdf", "hanzo-track":"fichas/ficha-hanzo-track.pdf", "raiden":"fichas/ficha-raiden.pdf"};
 function pdfLink(id){
-  const s = STOCK_CR[id]; if (!s) return pdfRequest(id);
+  const s = STOCK_CR[id] || {};
   const b = s.builds && s.builds[selBuild];
-  const url = (b && b.pdf) || s.pdf || (s.builds || []).map(x => x.pdf).find(Boolean);
+  const url = (b && b.pdf) || s.pdf || (s.builds || []).map(x => x.pdf).find(Boolean) || FICHAS[id];
   if (!url) return pdfRequest(id);
   if (pdfOk[url] === false) return pdfRequest(id);
   if (pdfOk[url] === undefined) {
