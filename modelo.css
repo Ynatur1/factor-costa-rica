@@ -56,6 +56,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .site-header.scrolled{border-bottom-color:var(--line)}
 .bar{height:var(--header);display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--graphite);flex:none}
+.brand-word svg{height:26px;width:115px;display:block;fill:currentColor}
+.foot-brand .brand-word{display:block;margin-bottom:14px}.foot-brand .brand-word svg{height:34px;width:150px}
+@media (max-width:520px){.site-header .brand-word svg{height:22px;width:97px}}
 .brand-word{font-family:var(--display);font-weight:800;font-style:italic;font-size:2rem;letter-spacing:.02em;line-height:1}
 .brand-cr{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.03em;line-height:1;padding-left:12px;border-left:1px solid var(--line)}
 .flag{width:21px;height:14px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
